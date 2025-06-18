@@ -29,11 +29,11 @@ jobs:
         
     - name: Run Tests
       run: |
-        python manage.py test landing.tests.SimpleTestCase
+        python manage.py test landing.tests.LandingPageTests
         
     - name: Generate test coverage report
       run: |
-        coverage run --source='.' manage.py test landing.tests.SimpleTestCase
+        coverage run --source='.' manage.py test landing.tests.LandingPageTests
         coverage report
 
   deploy:
