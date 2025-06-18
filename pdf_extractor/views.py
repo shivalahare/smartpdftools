@@ -1,0 +1,75 @@
+from django.shortcuts import render, redirect
+from django.http import FileResponse
+from django.views.decorators.csrf import ensure_csrf_cookie
+import pdfplumber, pandas as pd, uuid, os, time
+from django.conf import settings
+from pathlib import Path
+
+# Define the temp directory
+TEMP_DIR = settings.BASE_DIR / 'temp_csv'
+
+# Create the temp directory if it doesn't exist
+os.makedirs(TEMP_DIR, exist_ok=True)
+
+@ensure_csrf_cookie
+def table_extractor(request):
+    context = {}
+    if request.method == 'POST':
+        pdf_file = request.FILES.get('pdf_file')
+        if not pdf_file or not pdf_file.name.endswith('.pdf'):
+            context['error'] = "Please upload a valid PDF file."
+            return render(request, 'pdf_extractor/table_extractor.html', context)
+
+        all_tables = []
+        try:
+            with pdfplumber.open(pdf_file) as pdf:
+                for page_num, page in enumerate(pdf.pages, 1):
+                    tables = page.extract_tables()
+                    for table_num, table in enumerate(tables, 1):
+                        if table and len(table) > 0:
+                            df = pd.DataFrame(table[1:], columns=table[0]) if len(table) > 1 else pd.DataFrame(table)
+                            df.attrs['page'] = page_num
+                            df.attrs['table'] = table_num
+                            all_tables.append(df)
+        except Exception as e:
+            context['error'] = str(e)
+            return render(request, 'pdf_extractor/table_extractor.html', context)
+
+        if all_tables:
+            # Calculate total rows and cells
+            total_rows = sum(len(df) for df in all_tables)
+            total_cells = sum(df.size for df in all_tables)
+            
+            # Ensure the directory exists before saving
+            os.makedirs(TEMP_DIR, exist_ok=True)
+            
+            session_id = str(uuid.uuid4())
+            csv_path = TEMP_DIR / f"{session_id}.csv"
+            pd.concat(all_tables, ignore_index=True).to_csv(csv_path, index=False)
+            request.session['csv_path'] = str(csv_path)
+
+            html_tables = [df.to_html(classes='data', index=False) for df in all_tables]
+            context.update({
+                'tables': html_tables,
+                'has_tables': True,
+                'total_rows': total_rows,
+                'total_cells': total_cells
+            })
+        else:
+            context['no_tables'] = True
+
+    return render(request, 'pdf_extractor/table_extractor.html', context)
+
+
+def download_csv(request):
+    csv_path = request.session.get('csv_path')
+    if csv_path and os.path.exists(csv_path):
+        return FileResponse(open(csv_path, 'rb'), as_attachment=True, filename='extracted_tables.csv')
+    return redirect('table_extractor')
+
+
+def cleanup_temp_files():
+    for file in os.listdir(TEMP_DIR):
+        file_path = TEMP_DIR / file
+        if file_path.is_file() and time.time() - os.path.getmtime(file_path) > 3600:
+            os.remove(file_path)

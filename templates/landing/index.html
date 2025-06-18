@@ -1,0 +1,251 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Header Section -->
+        <div class="header">
+            <h1>🚀 FREE Document Processing Suite</h1>
+            <p class="subtitle">Powerful AI-Powered Document Tools</p>
+            <p class="description">Transform, extract, and analyze your documents with our comprehensive suite of intelligent processing tools</p>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section animate-on-scroll">
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Documents Processed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Accuracy Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Available Tools</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support</div>
+            </div>
+        </div>
+
+        <!-- Tools Grid -->
+        <div class="tools-grid">
+            <!-- PDF Table Extractor -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-active">Live</span>
+                <span class="tool-icon">📊</span>
+                <h3 class="tool-title">PDF Table Extractor</h3>
+                <p class="tool-description">Extract tables from PDF documents and convert them to CSV format with high accuracy and speed.</p>
+                <ul class="tool-features">
+                    <li>Multi-page table extraction</li>
+                    <li>CSV export functionality</li>
+                    <li>Batch processing support</li>
+                    <li>Preview before download</li>
+                </ul>
+                <a href="{% url 'table_extractor' %}" class="tool-button">Extract Tables Now</a>
+            </div>
+
+            <!-- PDF Text Extractor -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-beta">Beta</span>
+                <span class="tool-icon">📝</span>
+                <h3 class="tool-title">PDF Text Extractor</h3>
+                <p class="tool-description">Extract clean, formatted text from PDF documents while preserving structure and formatting.</p>
+                <ul class="tool-features">
+                    <li>OCR for scanned documents</li>
+                    <li>Structure preservation</li>
+                    <li>Multiple output formats</li>
+                    <li>Font detection</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- PDF to Image Converter -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-beta">Beta</span>
+                <span class="tool-icon">🖼️</span>
+                <h3 class="tool-title">PDF to Image</h3>
+                <p class="tool-description">Convert PDF pages to high-quality images in various formats (PNG, JPG, WEBP).</p>
+                <ul class="tool-features">
+                    <li>High-resolution output</li>
+                    <li>Multiple image formats</li>
+                    <li>Batch conversion</li>
+                    <li>Custom DPI settings</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- PDF Merger -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="tool-icon">🔗</span>
+                <h3 class="tool-title">PDF Merger</h3>
+                <p class="tool-description">Combine multiple PDF files into a single document with customizable page ordering.</p>
+                <ul class="tool-features">
+                    <li>Drag & drop ordering</li>
+                    <li>Page range selection</li>
+                    <li>Bookmark preservation</li>
+                    <li>Password protection</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- PDF Splitter -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="tool-icon">✂️</span>
+                <h3 class="tool-title">PDF Splitter</h3>
+                <p class="tool-description">Split large PDF documents into smaller files by page ranges or bookmarks.</p>
+                <ul class="tool-features">
+                    <li>Split by page numbers</li>
+                    <li>Split by file size</li>
+                    <li>Bookmark-based splitting</li>
+                    <li>Bulk download</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- Document Scanner -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="tool-icon">📷</span>
+                <h3 class="tool-title">Smart Document Scanner</h3>
+                <p class="tool-description">Scan physical documents using AI-powered edge detection and image enhancement.</p>
+                <ul class="tool-features">
+                    <li>Auto edge detection</li>
+                    <li>Image enhancement</li>
+                    <li>Multi-page scanning</li>
+                    <li>OCR integration</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- Excel to PDF -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="tool-icon">📈</span>
+                <h3 class="tool-title">Excel to PDF</h3>
+                <p class="tool-description">Convert Excel spreadsheets to PDF with formatting preservation and custom layouts.</p>
+                <ul class="tool-features">
+                    <li>Formatting preservation</li>
+                    <li>Multiple sheets support</li>
+                    <li>Custom page layouts</li>
+                    <li>Chart conversion</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- Word to PDF -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="tool-icon">📄</span>
+                <h3 class="tool-title">Word to PDF</h3>
+                <p class="tool-description">Convert Word documents to PDF while maintaining all formatting, images, and layouts.</p>
+                <ul class="tool-features">
+                    <li>Perfect formatting</li>
+                    <li>Image preservation</li>
+                    <li>Hyperlink support</li>
+                    <li>Batch conversion</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- PDF Compressor -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="tool-icon">🗜️</span>
+                <h3 class="tool-title">PDF Compressor</h3>
+                <p class="tool-description">Reduce PDF file sizes without compromising quality using advanced compression algorithms.</p>
+                <ul class="tool-features">
+                    <li>Lossless compression</li>
+                    <li>Size reduction up to 90%</li>
+                    <li>Quality preservation</li>
+                    <li>Batch processing</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- OCR Tool -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="tool-icon">👁️</span>
+                <h3 class="tool-title">OCR Text Recognition</h3>
+                <p class="tool-description">Extract text from images and scanned documents using advanced OCR technology.</p>
+                <ul class="tool-features">
+                    <li>Multi-language support</li>
+                    <li>Handwriting recognition</li>
+                    <li>Table detection</li>
+                    <li>Text formatting</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- Form Filler -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="tool-icon">📋</span>
+                <h3 class="tool-title">Smart Form Filler</h3>
+                <p class="tool-description">Automatically fill PDF forms using AI-powered field detection and data mapping.</p>
+                <ul class="tool-features">
+                    <li>Auto field detection</li>
+                    <li>Data templates</li>
+                    <li>Bulk form filling</li>
+                    <li>Signature placement</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- Data Analyzer -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="tool-icon">📊</span>
+                <h3 class="tool-title">Document Data Analyzer</h3>
+                <p class="tool-description">Analyze extracted data with AI-powered insights, charts, and statistical summaries.</p>
+                <ul class="tool-features">
+                    <li>Statistical analysis</li>
+                    <li>Data visualization</li>
+                    <li>Trend detection</li>
+                    <li>Export reports</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section animate-on-scroll">
+            <h2 class="features-title">Why Choose Our Tools?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">⚡</span>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-desc">Process documents in seconds with our optimized algorithms</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🔒</span>
+                    <h3 class="feature-title">Secure & Private</h3>
+                    <p class="feature-desc">Your documents are processed securely and never stored</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🎯</span>
+                    <h3 class="feature-title">High Accuracy</h3>
+                    <p class="feature-desc">AI-powered extraction with 99.9% accuracy rates</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📱</span>
+                    <h3 class="feature-title">Mobile Friendly</h3>
+                    <p class="feature-desc">Works perfectly on all devices and screen sizes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section animate-on-scroll">
+            <h2 class="cta-title">Ready to Transform Your Documents?</h2>
+            <p class="cta-description">Join thousands of users who trust our document processing tools for their daily workflow. Start processing your documents today!</p>
+            <div class="cta-buttons">
+                <a href="{% url 'register' %}" class="cta-button">Start For Free</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

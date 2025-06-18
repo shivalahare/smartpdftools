@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} Smart PDF Tools | Home{% endblock %}</title>
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon" >
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/modals.css' %}">
+    
+    {% block extra_css %}
+    {% endblock %}
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-logo">
+                <a href="{% url 'index' %}">
+                    <img src="{% static 'images/logo.png' %}" alt="PDF Extractor">
+                    <div class="logo-text">
+                        <span class="logo-title">Smart PDF Tools</span>
+                        <span class="logo-slogan">Effortless PDF Solutions</span>
+                    </div>
+                </a>
+            </div>
+            <div class="navbar-links">
+            </div>
+            <div class="navbar-buttons">
+                <a href="{% url 'login' %}" class="navbar-btn login">Log In</a>
+                <a href="{% url 'register' %}" class="navbar-btn signup">Sign Up</a>
+            </div>
+            <div class="navbar-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <div class="footer-logo">                                   
+                        <a href="{% url 'index' %}">
+                            <img src="{% static 'images/logo.png' %}" alt="PDF Extractor">
+                            <div class="logo-text-footer">
+                                <span class="logo-title-footer">Smart PDF Tools</span>
+                                <span class="logo-slogan-footer">Effortless PDF Solutions</span>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="footer-description">
+                        Powerful AI-powered document processing tools to transform your workflow.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><span>📱</span></a>
+                        <a href="#" class="social-link"><span>💬</span></a>
+                        <a href="#" class="social-link"><span>📧</span></a>
+                        <a href="#" class="social-link"><span>🔗</span></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section links">
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="#">Tools</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section tools">
+                    <h3 class="footer-heading">Popular Tools</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'table_extractor' %}">PDF Table Extractor</a></li>
+                        <li><a href="#">PDF Text Extractor</a></li>
+                        <li><a href="#">PDF Merger</a></li>
+                        <li><a href="#">PDF Splitter</a></li>
+                        <li><a href="#">OCR Tool</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section contact">
+                    <h3 class="footer-heading">Contact Us</h3>
+                    <form class="footer-form">
+                        <input type="email" placeholder="Subscribe to newsletter..." required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Smart PDF Tools. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#" class="modal-trigger" data-modal="privacyModal">Privacy Policy</a>
+                    <a href="#" class="modal-trigger" data-modal="termsModal">Terms of Service</a>
+                    <a href="#" class="modal-trigger" data-modal="cookieModal">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Privacy Policy</h2>
+                <span class="modal-close" data-modal="privacyModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <h3>1. Information We Collect</h3>
+                <p>We collect information you provide directly to us when you create an account, use our services, or communicate with us. This may include your name, email address, and usage data.</p>
+                
+                <h3>2. How We Use Your Information</h3>
+                <p>We use the information we collect to provide, maintain, and improve our services, communicate with you, and comply with legal obligations.</p>
+                
+                <h3>3. Data Security</h3>
+                <p>We implement appropriate security measures to protect your personal information from unauthorized access, alteration, or disclosure.</p>
+                
+                <h3>4. Third-Party Services</h3>
+                <p>Our services may contain links to third-party websites or services. We are not responsible for the privacy practices of these third parties.</p>
+                
+                <h3>5. Changes to This Policy</h3>
+                <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close-btn" data-modal="privacyModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Terms of Service</h2>
+                <span class="modal-close" data-modal="termsModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <h3>1. Acceptance of Terms</h3>
+                <p>By accessing or using our services, you agree to be bound by these Terms of Service and all applicable laws and regulations.</p>
+                
+                <h3>2. Use of Services</h3>
+                <p>You may use our services only for lawful purposes and in accordance with these Terms. You agree not to use our services in any way that could damage or impair the service.</p>
+                
+                <h3>3. Intellectual Property</h3>
+                <p>Our services and their contents are protected by copyright, trademark, and other laws. You may not modify, reproduce, or create derivative works based on our services.</p>
+                
+                <h3>4. Limitation of Liability</h3>
+                <p>We shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use our services.</p>
+                
+                <h3>5. Termination</h3>
+                <p>We may terminate or suspend your access to our services immediately, without prior notice, for any breach of these Terms.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close-btn" data-modal="termsModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Policy Modal -->
+    <div id="cookieModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cookie Policy</h2>
+                <span class="modal-close" data-modal="cookieModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <h3>1. What Are Cookies</h3>
+                <p>Cookies are small text files that are placed on your device when you visit our website. They help us provide you with a better experience and allow certain features to work.</p>
+                
+                <h3>2. Types of Cookies We Use</h3>
+                <p>We use essential cookies that enable core functionality, performance cookies that help us improve our website, and functionality cookies that remember your preferences.</p>
+                
+                <h3>3. Managing Cookies</h3>
+                <p>You can control and manage cookies in your browser settings. Please note that removing or blocking cookies may impact your user experience.</p>
+                
+                <h3>4. Third-Party Cookies</h3>
+                <p>Some cookies are placed by third parties on our website. These third parties may collect information about your online activities over time and across different websites.</p>
+                
+                <h3>5. Changes to This Policy</h3>
+                <p>We may update our Cookie Policy from time to time. Any changes will be posted on this page.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close-btn" data-modal="cookieModal">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'js/scripts.js' %}"></script>
+    <script src="{% static 'js/auth_modals.js' %}"></script>
+    {% block extra_js %}
+    {% endblock %}
+</body>
+</html>
+

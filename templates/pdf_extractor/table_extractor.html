@@ -1,0 +1,647 @@
+{% extends 'base.html' %}
+{% block title %}PDF Table Extractor{% endblock %}
+{% block extra_css %}
+<style>
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+
+        .main-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .upload-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .upload-area {
+            border: 2px dashed #e0e6ed;
+            border-radius: 12px;
+            padding: 40px;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f1f5fe;
+            transform: translateY(-2px);
+        }
+
+        .upload-area.dragover {
+            border-color: #667eea;
+            background: #e6f0ff;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover .upload-icon {
+            transform: scale(1.1);
+        }
+
+        .upload-text {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .upload-subtext {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+            box-shadow: 0 8px 20px rgba(100, 116, 139, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border-left: 4px solid #dc2626;
+        }
+
+        .alert-warning {
+            background: #fffbeb;
+            color: #d97706;
+            border-left: 4px solid #d97706;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            color: #16a34a;
+            border-left: 4px solid #16a34a;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results-section {
+            margin-top: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-container {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .table-title {
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .table-meta {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        th, td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            word-wrap: break-word;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            font-size: 0.82rem;
+            color: #374151;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        tr:hover td {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: unset;
+        }
+
+        /* Responsive table adjustments */
+        @media (max-width: 768px) {
+            table {
+                font-size: 0.75rem;
+                min-width: 500px;
+            }
+            
+            th, td {
+                padding: 6px 8px;
+                max-width: 120px;
+            }
+            
+            th, td {
+                padding: 6px 8px;
+                max-width: 120px;
+            }
+            
+            th {
+                font-size: 0.7rem;
+            }
+            
+            td {
+                font-size: 0.72rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            table {
+                font-size: 0.7rem;
+                min-width: 400px;
+            }
+            
+            th, td {
+                padding: 4px 6px;
+                max-width: 100px;
+            }
+            
+            th {
+                font-size: 0.65rem;
+            }
+            
+            td {
+                font-size: 0.68rem;
+            }
+        }
+
+        .download-section {
+            text-align: center;
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .progress {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .main-card {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .upload-area {
+                padding: 30px 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Ensure the page content doesn't create extra space */
+        .content-wrapper {
+            padding-bottom: 0;
+        }
+        
+        /* Remove any extra margins from the last element before footer */
+        .download-section, .results-section, .main-card {
+            margin-bottom: 0;
+        }
+        
+        /* Ensure consistent spacing across pages */
+        @media (max-width: 768px) {
+            .footer {
+                margin-top: 0;
+                padding-top: 40px;
+            }
+        }
+    </style>
+{% endblock %}
+{% block content %}
+        <div class="header">
+            <h1>📊 PDF Table Extractor</h1>
+            <p>Upload your PDF and extract tables as CSV with ease</p>
+        </div>
+
+        <div class="main-card">
+            <!-- Error/Success Messages -->
+            {% if error %}
+            <div class="alert alert-error">
+                <strong>❌ Error:</strong> {{ error }}
+            </div>
+            {% endif %}
+
+            {% if no_tables %}
+            <div class="alert alert-warning">
+                <strong>⚠️ No Tables Found:</strong> The PDF doesn't contain any extractable tables. Please try a different file.
+            </div>
+            {% endif %}
+
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                    {% csrf_token %}
+                    <div class="upload-area" onclick="document.getElementById('pdf_file').click()">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">Click to upload or drag and drop</div>
+                        <div class="upload-subtext">PDF files only (Max 10MB)</div>
+                        <input type="file" name="pdf_file" id="pdf_file" class="file-input" accept=".pdf">
+                    </div>
+                    <button type="submit" class="btn">🚀 Extract Tables</button>
+                </form>
+
+                <!-- Loading Animation -->
+                <div class="loading" id="loadingDiv">
+                    <div class="spinner"></div>
+                    <p>Processing your PDF... Please wait</p>
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            {% if has_tables %}
+            <div class="results-section fade-in">
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ tables|length }}</div>
+                        <div class="stat-label">Tables Extracted</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">{{ total_rows|default:"0" }}</div>
+                        <div class="stat-label">Total Rows</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">{{ total_cells|default:"0" }}</div>
+                        <div class="stat-label">Data Cells</div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success">
+                    <strong>🎉 Success:</strong> Tables extracted successfully! You can preview them below and download as CSV.
+                </div>
+
+                <!-- Download Section -->
+                <div class="download-section">
+                    <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Your Data</h3>
+                    <p style="margin-bottom: 20px; color: #64748b;">All extracted tables have been combined into a single CSV file</p>
+                    <a href="{% url 'download' %}" class="btn btn-success">💾 Download CSV</a>
+                </div>
+
+                <div class="section-title">
+                    <span>📋</span> Extracted Tables Preview
+                </div>
+
+                {% for table in tables %}
+                <div class="table-container fade-in">
+                    <div class="table-header">
+                        <div class="table-title">Table {{ forloop.counter }}</div>
+                        <div class="table-meta">
+                            <!-- Remove the reference to titles since it's causing issues -->
+                            Table {{ forloop.counter }}
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        {{ table|safe }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+{% endblock %}
+{% block extra_js %}
+    <script>
+        // File upload functionality
+        const uploadArea = document.querySelector('.upload-area');
+        const fileInput = document.getElementById('pdf_file');
+        const uploadForm = document.getElementById('uploadForm');
+        const loadingDiv = document.getElementById('loadingDiv');
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type === 'application/pdf') {
+                fileInput.files = files;
+                updateFileName(files[0].name);
+            }
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                updateFileName(e.target.files[0].name);
+            }
+        });
+
+        function updateFileName(fileName) {
+            const uploadText = document.querySelector('.upload-text');
+            uploadText.innerHTML = `<strong>📄 ${fileName}</strong>`;
+            uploadText.style.color = '#667eea';
+        }
+
+        // Form submission with loading animation
+        uploadForm.addEventListener('submit', (e) => {
+            const file = fileInput.files[0];
+            if (!file) {
+                e.preventDefault();
+                alert('Please select a PDF file first!');
+                return;
+            }
+
+            if (file.type !== 'application/pdf') {
+                e.preventDefault();
+                alert('Please select a valid PDF file!');
+                return;
+            }
+
+            // Show loading animation
+            loadingDiv.style.display = 'block';
+            document.querySelector('.upload-section form').style.display = 'none';
+            
+            // Simulate progress
+            let progress = 0;
+            const progressBar = document.getElementById('progressBar');
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 90) progress = 90;
+                progressBar.style.width = progress + '%';
+            }, 200);
+
+            // Clear interval after 10 seconds (fallback)
+            setTimeout(() => {
+                clearInterval(interval);
+                progressBar.style.width = '100%';
+            }, 10000);
+        });
+
+        // Smooth scrolling to results
+        document.addEventListener('DOMContentLoaded', () => {
+            const resultsSection = document.querySelector('.results-section');
+            if (resultsSection) {
+                setTimeout(() => {
+                    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 500);
+            }
+        });
+
+        // Add tooltip functionality for truncated text
+        document.addEventListener('DOMContentLoaded', () => {
+            const tables = document.querySelectorAll('table');
+            tables.forEach(table => {
+                // Add hover effects
+                table.addEventListener('mouseover', (e) => {
+                    if (e.target.tagName === 'TD') {
+                        e.target.parentElement.style.backgroundColor = '#f1f5f9';
+                        
+                        // Show full text in title attribute for truncated cells
+                        if (e.target.scrollWidth > e.target.clientWidth) {
+                            e.target.title = e.target.textContent;
+                        }
+                    }
+                });
+                
+                table.addEventListener('mouseout', (e) => {
+                    if (e.target.tagName === 'TD') {
+                        e.target.parentElement.style.backgroundColor = '';
+                    }
+                });
+            });
+        });
+
+        // Copy table data functionality
+        function copyTableData(tableIndex) {
+            const table = document.querySelectorAll('table')[tableIndex];
+            const range = document.createRange();
+            range.selectNode(table);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            document.execCommand('copy');
+            window.getSelection().removeAllRanges();
+            
+            // Show feedback
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✅ Copied!';
+            btn.style.background = '#10b981';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+            }, 2000);
+        }
+    </script>
+{% endblock %}
+
+
+
+
+
