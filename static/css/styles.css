@@ -46,7 +46,7 @@ body {
 .header .description {
   font-size: 1.1rem;
   opacity: 0.8;
-  max-width: 600px;
+  max-width: 1200px;
   margin: 0 auto;
   animation: fadeInUp 1s ease-out 0.4s both;
 }
