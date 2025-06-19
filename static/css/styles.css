@@ -409,6 +409,53 @@ body {
   }
 }
 
+/* Change this for testing on desktop */
+@media (max-width: 1200px) { /* was 768px */
+  .navbar-links,
+  .navbar-buttons {
+    display: none;
+  }
+  .navbar-toggle {
+    display: flex;
+  }
+  .navbar.active .navbar-links,
+  .navbar.active .navbar-buttons {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    animation: fadeInDown 0.3s ease-out;
+  }
+  
+  .navbar.active .navbar-links {
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .navbar.active .navbar-buttons {
+    gap: 10px;
+  }
+  
+  .navbar.active .navbar-toggle span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  
+  .navbar.active .navbar-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .navbar.active .navbar-toggle span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
 /* Scroll animations */
 .animate-on-scroll {
   opacity: 0;
