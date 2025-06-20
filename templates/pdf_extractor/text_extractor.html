@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}PDF Text Extractor{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/table_extractor.css' %}">
+    <style>
+        .text-preview { background: #f8fafc; border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+        .page-label { color: #64748b; font-size: 0.95rem; margin-bottom: 8px; font-weight: 600; }
+        .extracted-text { white-space: pre-wrap; color: #374151; font-size: 1rem; }
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="header">
+        <h1>📝 PDF Text Extractor</h1>
+        <p>Extract clean, formatted text from your PDF documents. Supports multi-page PDFs and scanned documents (if text is selectable).</p>
+    </div>
+    <div class="main-card">
+        {% if error %}
+        <div class="alert alert-error">
+            <strong>❌ Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+        {% if no_text %}
+        <div class="alert alert-warning">
+            <strong>⚠️ No Text Found:</strong> The PDF doesn't contain extractable text. Please try a different file.
+        </div>
+        {% endif %}
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                {% csrf_token %}
+                <div class="upload-area" onclick="document.getElementById('pdf_file').click()">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">Click to upload or drag and drop</div>
+                    <div class="upload-subtext">PDF files only (Max 10MB)</div>
+                    <input type="file" name="pdf_file" id="pdf_file" class="file-input" accept=".pdf">
+                </div>
+                <button type="submit" class="btn">🚀 Extract Text</button>
+            </form>
+            <div class="loading" id="loadingDiv">
+                <div class="spinner"></div>
+                <p>Processing your PDF... Please wait</p>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        {% if has_text %}
+        <div class="results-section fade-in">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">{{ total_pages }}</div>
+                    <div class="stat-label">Pages Processed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ total_chars }}</div>
+                    <div class="stat-label">Total Characters</div>
+                </div>
+            </div>
+            <div class="alert alert-success">
+                <strong>🎉 Success:</strong> Text extracted successfully! Preview below.
+            </div>
+            <!-- Download Section -->
+            <div class="download-section">
+                <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Your Data</h3>
+                <p style="margin-bottom: 20px; color: #64748b;">All extracted data have been combined into a single TXT file</p>
+                <a href="{% url 'download_txt' %}" class="btn btn-success">💾 Download TXT</a>
+            </div>
+            {% for page in all_text %}
+            <div class="text-preview fade-in">
+                <div class="page-label">Page {{ page.page }}</div>
+                <div class="extracted-text">{{ page.text|linebreaksbr }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    // File upload functionality (same as table_extractor)
+    const uploadArea = document.querySelector('.upload-area');
+    const fileInput = document.getElementById('pdf_file');
+    const uploadForm = document.getElementById('uploadForm');
+    const loadingDiv = document.getElementById('loadingDiv');
+
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0 && files[0].type === 'application/pdf') {
+            fileInput.files = files;
+            updateFileName(files[0].name);
+        }
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            updateFileName(e.target.files[0].name);
+        }
+    });
+    function updateFileName(fileName) {
+        const uploadText = document.querySelector('.upload-text');
+        uploadText.innerHTML = `<strong>📄 ${fileName}</strong>`;
+        uploadText.style.color = '#667eea';
+    }
+    uploadForm.addEventListener('submit', (e) => {
+        const file = fileInput.files[0];
+        if (!file) {
+            e.preventDefault();
+            alert('Please select a PDF file first!');
+            return;
+        }
+        if (file.type !== 'application/pdf') {
+            e.preventDefault();
+            alert('Please select a valid PDF file!');
+            return;
+        }
+        loadingDiv.style.display = 'block';
+        document.querySelector('.upload-section form').style.display = 'none';
+        let progress = 0;
+        const progressBar = document.getElementById('progressBar');
+        const interval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress > 90) progress = 90;
+            progressBar.style.width = progress + '%';
+        }, 200);
+        setTimeout(() => {
+            clearInterval(interval);
+            progressBar.style.width = '100%';
+        }, 10000);
+    });
+</script>
+{% endblock %}

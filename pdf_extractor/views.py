@@ -4,6 +4,7 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 import pdfplumber, pandas as pd, uuid, os, time
 from django.conf import settings
 from pathlib import Path
+import io
 
 # Define the temp directory
 TEMP_DIR = settings.BASE_DIR / 'temp_csv'
@@ -73,3 +74,53 @@ def cleanup_temp_files():
         file_path = TEMP_DIR / file
         if file_path.is_file() and time.time() - os.path.getmtime(file_path) > 3600:
             os.remove(file_path)
+
+@ensure_csrf_cookie
+def text_extractor(request):
+    context = {}
+    if request.method == 'POST':
+        pdf_file = request.FILES.get('pdf_file')
+        if not pdf_file or not pdf_file.name.endswith('.pdf'):
+            context['error'] = "Please upload a valid PDF file."
+            return render(request, 'pdf_extractor/text_extractor.html', context)
+
+        all_text = []
+        try:
+            with pdfplumber.open(pdf_file) as pdf:
+                for page_num, page in enumerate(pdf.pages, 1):
+                    text = page.extract_text() or ""
+                    all_text.append({'page': page_num, 'text': text.strip()})
+        except Exception as e:
+            context['error'] = str(e)
+            return render(request, 'pdf_extractor/text_extractor.html', context)
+
+        if any(t['text'] for t in all_text):
+            full_text = "\n\n".join(
+                f"--- Page {t['page']} ---\n{t['text']}" for t in all_text if t['text']
+            )
+            request.session['extracted_text'] = full_text
+            context.update({
+                'all_text': all_text,
+                'has_text': True,
+                'total_pages': len(all_text),
+                'total_chars': sum(len(t['text']) for t in all_text)
+            })
+        else:
+            context['no_text'] = True
+
+    return render(request, 'pdf_extractor/text_extractor.html', context)
+
+
+def download_txt(request):
+    text_data = request.session.get('extracted_text')
+    if text_data:
+        filename = f"extracted_text_{uuid.uuid4().hex[:8]}.txt"
+        file_obj = io.BytesIO(text_data.encode('utf-8'))
+        response = FileResponse(
+            file_obj,
+            as_attachment=True,
+            filename=filename,
+            content_type='text/plain'
+        )
+        return response
+    return redirect('text_extractor')
