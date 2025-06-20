@@ -10,7 +10,7 @@ import io
 import json
 
 # Define the temp directory
-TEMP_DIR = settings.BASE_DIR / 'temp_csv'
+TEMP_DIR = settings.BASE_DIR / 'temp_dir'
 
 # Create the temp directory if it doesn't exist
 os.makedirs(TEMP_DIR, exist_ok=True)
