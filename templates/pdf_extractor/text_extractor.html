@@ -69,6 +69,11 @@
                 <p style="margin-bottom: 20px; color: #64748b;">All extracted data have been combined into a single TXT file</p>
                 <a href="{% url 'download_txt' %}" class="btn btn-success">💾 Download TXT</a>
             </div>
+
+            <div class="section-title">
+                <span>📋</span> Extracted Text Preview
+            </div>
+
             {% for page in all_text %}
             <div class="text-preview fade-in">
                 <div class="page-label">Page {{ page.page }}</div>

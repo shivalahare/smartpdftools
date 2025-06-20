@@ -1,10 +1,14 @@
 from django.urls import path
-from . import views
+from .views import (
+    TableExtractorView, TableDownloadView,
+    TextExtractorView, TextDownloadView,
+    CleanupTempFilesView
+)
 
 urlpatterns = [
-    path('table-extractor/', views.table_extractor, name='table_extractor'),
-    path('text-extractor/', views.text_extractor, name='text_extractor'),  # <-- Add this line
-    path('download/', views.download_csv, name='download'),
-    path('cleanup/', views.cleanup_temp_files, name='cleanup'),
-    path('text-extractor/download/', views.download_txt, name='download_txt'),
+    path('table-extractor/', TableExtractorView.as_view(), name='table_extractor'),
+    path('table-extractor/download/', TableDownloadView.as_view(), name='download_csv'),
+    path('text-extractor/', TextExtractorView.as_view(), name='text_extractor'),
+    path('text-extractor/download/', TextDownloadView.as_view(), name='download_txt'),
+    path('cleanup/', CleanupTempFilesView.as_view(), name='cleanup'),
 ]
