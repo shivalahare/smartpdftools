@@ -1,105 +1,204 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}PDF Table Extractor{% endblock %}
+{% block title %}PDF Table Extractor - Extract Tables from PDF to CSV, Excel, Google Sheets{% endblock %}
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/table_extractor.css' %}">
+    <style>
+        /* SEO/Instruction Section Styles */
+        .instructions-section, .video-section, .faq-section {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 32px 24px;
+            margin: 32px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .instructions-section h2,
+        .video-section h2,
+        .faq-section h2 {
+            color: #334155;
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+        .instructions-list {
+            list-style: decimal inside;
+            color: #475569;
+            margin-bottom: 0;
+        }
+        .video-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 16px;
+        }
+        .video-wrapper iframe, .video-wrapper video {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+        .faq-section details {
+            margin-bottom: 12px;
+            background: #fff;
+            border-radius: 6px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .faq-section summary {
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+        }
+    </style>
 {% endblock %}
 {% block content %}
-        <div class="header">
-            <h1>📊 PDF Table Extractor</h1>
-            <p>Need to extract tables from PDF files for analysis or import into Excel or Google Sheets? Our online PDF table extractor helps you extract clean tabular data from complex documents like bank statements, invoices, and reports.Upload your PDF and extract tables as CSV with ease</p>
-            <p>
-<p>This tool is ideal for financial professionals, researchers, and students who need clean, accurate data fast.</p>
+    <div class="header">
+        <h1>📊 PDF Table Extractor</h1>
+        <p>
+            Extract tables from PDF files for analysis or import into Excel or Google Sheets. Our online PDF table extractor helps you extract clean tabular data from complex documents like bank statements, invoices, and reports. Upload your PDF and extract tables as CSV with ease.
+        </p>
+        <p>
+            <strong>This tool is ideal for financial professionals, researchers, and students who need clean, accurate data fast.</strong>
+        </p>
+    </div>
+
+    
+    <div class="main-card">
+        <!-- Error/Success Messages -->
+        {% if error %}
+        <div class="alert alert-error">
+            <strong>❌ Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        {% if no_tables %}
+        <div class="alert alert-warning">
+            <strong>⚠️ No Tables Found:</strong> The PDF doesn't contain any extractable tables. Please try a different file.
+        </div>
+        {% endif %}
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                {% csrf_token %}
+                <div class="upload-area" onclick="document.getElementById('pdf_file').click()">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">Click to upload or drag and drop</div>
+                    <div class="upload-subtext">PDF files only (Max 10MB)</div>
+                    <input type="file" name="pdf_file" id="pdf_file" class="file-input" accept=".pdf">
+                </div>
+                <button type="submit" class="btn">🚀 Extract Tables</button>
+            </form>
+
+            <!-- Loading Animation -->
+            <div class="loading" id="loadingDiv">
+                <div class="spinner"></div>
+                <p>Processing your PDF... Please wait</p>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
         </div>
 
-        <div class="main-card">
-            <!-- Error/Success Messages -->
-            {% if error %}
-            <div class="alert alert-error">
-                <strong>❌ Error:</strong> {{ error }}
-            </div>
-            {% endif %}
-
-            {% if no_tables %}
-            <div class="alert alert-warning">
-                <strong>⚠️ No Tables Found:</strong> The PDF doesn't contain any extractable tables. Please try a different file.
-            </div>
-            {% endif %}
-
-            <!-- Upload Section -->
-            <div class="upload-section">
-                <form method="POST" enctype="multipart/form-data" id="uploadForm">
-                    {% csrf_token %}
-                    <div class="upload-area" onclick="document.getElementById('pdf_file').click()">
-                        <div class="upload-icon">📄</div>
-                        <div class="upload-text">Click to upload or drag and drop</div>
-                        <div class="upload-subtext">PDF files only (Max 10MB)</div>
-                        <input type="file" name="pdf_file" id="pdf_file" class="file-input" accept=".pdf">
-                    </div>
-                    <button type="submit" class="btn">🚀 Extract Tables</button>
-                </form>
-
-                <!-- Loading Animation -->
-                <div class="loading" id="loadingDiv">
-                    <div class="spinner"></div>
-                    <p>Processing your PDF... Please wait</p>
-                    <div class="progress">
-                        <div class="progress-bar" id="progressBar"></div>
-                    </div>
+        <!-- Results Section -->
+        {% if has_tables %}
+        <div class="results-section fade-in">
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">{{ tables|length }}</div>
+                    <div class="stat-label">Tables Extracted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ total_rows|default:"0" }}</div>
+                    <div class="stat-label">Total Rows</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ total_cells|default:"0" }}</div>
+                    <div class="stat-label">Data Cells</div>
                 </div>
             </div>
 
-            <!-- Results Section -->
-            {% if has_tables %}
-            <div class="results-section fade-in">
-                <!-- Stats -->
-                <div class="stats">
-                    <div class="stat-card">
-                        <div class="stat-number">{{ tables|length }}</div>
-                        <div class="stat-label">Tables Extracted</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">{{ total_rows|default:"0" }}</div>
-                        <div class="stat-label">Total Rows</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">{{ total_cells|default:"0" }}</div>
-                        <div class="stat-label">Data Cells</div>
-                    </div>
-                </div>
-
-                <div class="alert alert-success">
-                    <strong>🎉 Success:</strong> Tables extracted successfully! You can preview them below and download as CSV.
-                </div>
-
-                <!-- Download Section -->
-                <div class="download-section">
-                    <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Your Data</h3>
-                    <p style="margin-bottom: 20px; color: #64748b;">All extracted tables have been combined into a single CSV file</p>
-                    <a href="{% url 'download_csv' %}" class="btn btn-success">💾 Download CSV</a>
-                </div>
-
-                <div class="section-title">
-                    <span>📋</span> Extracted Tables Preview
-                </div>
-
-                {% for table in tables %}
-                <div class="table-container fade-in">
-                    <div class="table-header">
-                        <div class="table-title">Table {{ forloop.counter }}</div>
-                        <div class="table-meta">
-                            <!-- Remove the reference to titles since it's causing issues -->
-                            Table {{ forloop.counter }}
-                        </div>
-                    </div>
-                    <div class="table-wrapper">
-                        {{ table|safe }}
-                    </div>
-                </div>
-                {% endfor %}
+            <div class="alert alert-success">
+                <strong>🎉 Success:</strong> Tables extracted successfully! You can preview them below and download as CSV.
             </div>
-            {% endif %}
+
+            <!-- Download Section -->
+            <div class="download-section">
+                <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Your Data</h3>
+                <p style="margin-bottom: 20px; color: #64748b;">All extracted tables have been combined into a single CSV file</p>
+                <a href="{% url 'download_csv' %}" class="btn btn-success">💾 Download CSV</a>
+            </div>
+
+            <div class="section-title">
+                <span>📋</span> Extracted Tables Preview
+            </div>
+
+            {% for table in tables %}
+            <div class="table-container fade-in">
+                <div class="table-header">
+                    <div class="table-title">Table {{ forloop.counter }}</div>
+                    <div class="table-meta">
+                        <!-- Remove the reference to titles since it's causing issues -->
+                        Table {{ forloop.counter }}
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    {{ table|safe }}
+                </div>
+            </div>
+            {% endfor %}
         </div>
+        {% endif %}
+    </div>
+    
+    <!-- SEO Optimized Instructions Section -->
+    <div class="instructions-section" itemscope itemtype="https://schema.org/HowTo">
+        <h2 itemprop="name">How to Extract Tables from PDF Online</h2>
+        <ol class="instructions-list" itemprop="step">
+            <li>Click <strong>Upload</strong> or drag and drop your PDF file (max 10MB).</li>
+            <li>Click <strong>Extract Tables</strong> to start the extraction process.</li>
+            <li>Wait for the tool to process your PDF and extract tables.</li>
+            <li>Preview the extracted tables below.</li>
+            <li>Download all tables as a single CSV file for use in Excel, Google Sheets, or other tools.</li>
+        </ol>
+        <p style="margin-top: 16px; color: #64748b;">
+            No registration required. Your files are processed securely and deleted automatically.
+        </p>
+    </div>
+    
+
+    <!-- Sample Video Section -->
+    <div class="video-section">
+        <h2>Watch: PDF Table Extraction Demo</h2>
+        <div class="video-wrapper">
+            <!-- Replace with your own hosted video or YouTube embed -->
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/2Xc9gXyf2G4" title="PDF Table Extraction Demo" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <p style="margin-top: 12px; color: #64748b;">
+            See how easy it is to extract tables from your PDF documents and download them as CSV.
+        </p>
+    </div>
+
+    <!-- FAQ Section for SEO and User Help -->
+    <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+            <summary>Is this PDF table extractor free?</summary>
+            <div>Yes, this tool is completely free to use with no hidden charges.</div>
+        </details>
+        <details>
+            <summary>Are my PDF files safe?</summary>
+            <div>All files are processed securely and deleted automatically after extraction. We do not store your data.</div>
+        </details>
+        <details>
+            <summary>What file formats can I download?</summary>
+            <div>You can download all extracted tables as a single CSV file, compatible with Excel, Google Sheets, and other spreadsheet tools.</div>
+        </details>
+        <details>
+            <summary>Does it work with scanned PDFs?</summary>
+            <div>This tool works best with digitally generated PDFs. For scanned PDFs, try using OCR tools first.</div>
+        </details>
+    </div>
+
 {% endblock %}
 {% block extra_js %}
     <script>

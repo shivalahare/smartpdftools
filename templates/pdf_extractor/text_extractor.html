@@ -7,12 +7,60 @@
         .text-preview { background: #f8fafc; border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
         .page-label { color: #64748b; font-size: 0.95rem; margin-bottom: 8px; font-weight: 600; }
         .extracted-text { white-space: pre-wrap; color: #374151; font-size: 1rem; }
+
+        .instructions-section, .video-section, .faq-section {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 32px 24px;
+            margin: 32px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .instructions-section h2,
+        .video-section h2,
+        .faq-section h2 {
+            color: #334155;
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+        .instructions-list {
+            list-style: decimal inside;
+            color: #475569;
+            margin-bottom: 0;
+        }
+        .video-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 16px;
+        }
+        .video-wrapper iframe, .video-wrapper video {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+        .faq-section details {
+            margin-bottom: 12px;
+            background: #fff;
+            border-radius: 6px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .faq-section summary {
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+        }
     </style>
 {% endblock %}
 {% block content %}
     <div class="header">
         <h1>📝 PDF Text Extractor</h1>
-        <p>Extract clean, formatted text from your PDF documents. Supports multi-page PDFs and scanned documents (if text is selectable).</p>
+        <p>
+            Need to extract clean, formatted text from PDF files for editing, analysis, or archiving? Our online PDF text extractor helps you extract selectable text from complex documents like reports, contracts, and scanned PDFs (if text is selectable). Upload your PDF and extract text with ease.
+        </p>
+        <p>
+            <span>This tool is ideal for researchers, students, legal professionals, and anyone who needs accurate text extraction from PDFs.</span>
+        </p>
     </div>
     <div class="main-card">
         {% if error %}
@@ -82,6 +130,54 @@
             {% endfor %}
         </div>
         {% endif %}
+    </div>
+
+    <!-- SEO Optimized Instructions Section -->
+    <div class="instructions-section" itemscope itemtype="https://schema.org/HowTo">
+        <h2 itemprop="name">How to Extract Text from PDF Online</h2>
+        <ol class="instructions-list" itemprop="step">
+            <li>Click <strong>Upload</strong> or drag and drop your PDF file (max 10MB).</li>
+            <li>Click <strong>Extract Text</strong> to start the extraction process.</li>
+            <li>Wait for the tool to process your PDF and extract the text.</li>
+            <li>Preview the extracted text below.</li>
+            <li>Download the text as a .txt file for editing or sharing.</li>
+        </ol>
+        <p style="margin-top: 16px; color: #64748b;">
+            No registration required. Your files are processed securely and deleted automatically.
+        </p>
+    </div>
+
+    <!-- Sample Video Section -->
+    <div class="video-section">
+        <h2>Watch: PDF Text Extraction Demo</h2>
+        <div class="video-wrapper">
+            <!-- Replace with your own hosted video or YouTube embed -->
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/2Xc9gXyf2G4" title="PDF Text Extraction Demo" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <p style="margin-top: 12px; color: #64748b;">
+            See how easy it is to extract text from your PDF documents and download them as TXT.
+        </p>
+    </div>
+
+    <!-- FAQ Section for SEO and User Help -->
+    <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+            <summary>Is this PDF text extractor free?</summary>
+            <div>Yes, this tool is completely free to use with no hidden charges.</div>
+        </details>
+        <details>
+            <summary>Are my PDF files safe?</summary>
+            <div>All files are processed securely and deleted automatically after extraction. We do not store your data.</div>
+        </details>
+        <details>
+            <summary>What file formats can I download?</summary>
+            <div>You can download the extracted text as a .txt file, compatible with all text editors.</div>
+        </details>
+        <details>
+            <summary>Does it work with scanned PDFs?</summary>
+            <div>This tool works best with digitally generated PDFs. For scanned PDFs, try using OCR tools first.</div>
+        </details>
     </div>
 {% endblock %}
 {% block extra_js %}
