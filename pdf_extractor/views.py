@@ -7,6 +7,7 @@ import pdfplumber, pandas as pd, uuid, os, time
 from django.conf import settings
 from pathlib import Path
 import io
+import json
 
 # Define the temp directory
 TEMP_DIR = settings.BASE_DIR / 'temp_csv'
@@ -19,6 +20,8 @@ class TableExtractorView(View):
     template_name = 'pdf_extractor/table_extractor.html'
 
     def get(self, request):
+        # Clear previous session data for tables
+        request.session.pop('tables_json', None)
         return render(request, self.template_name, {})
 
     def post(self, request):
@@ -44,18 +47,11 @@ class TableExtractorView(View):
             return render(request, self.template_name, context)
 
         if all_tables:
-            # Calculate total rows and cells
             total_rows = sum(len(df) for df in all_tables)
             total_cells = sum(df.size for df in all_tables)
-            
-            # Ensure the directory exists before saving
-            os.makedirs(TEMP_DIR, exist_ok=True)
-            
-            session_id = str(uuid.uuid4())
-            csv_path = TEMP_DIR / f"{session_id}.csv"
-            pd.concat(all_tables, ignore_index=True).to_csv(csv_path, index=False)
-            request.session['csv_path'] = str(csv_path)
-
+            # Store tables as JSON-serializable data in session
+            tables_json = [df.to_dict(orient='split') for df in all_tables]
+            request.session['tables_json'] = json.dumps(tables_json)
             html_tables = [df.to_html(classes='data', index=False) for df in all_tables]
             context.update({
                 'tables': html_tables,
@@ -70,9 +66,21 @@ class TableExtractorView(View):
 
 class TableDownloadView(View):
     def get(self, request):
-        csv_path = request.session.get('csv_path')
-        if csv_path and os.path.exists(csv_path):
-            return FileResponse(open(csv_path, 'rb'), as_attachment=True, filename='extracted_tables.csv')
+        tables_json = request.session.get('tables_json')
+        if tables_json:
+            tables = [pd.DataFrame(**tbl) for tbl in json.loads(tables_json)]
+            csv_buffer = io.StringIO()
+            pd.concat(tables, ignore_index=True).to_csv(csv_buffer, index=False)
+            csv_buffer.seek(0)
+            response = FileResponse(
+                io.BytesIO(csv_buffer.getvalue().encode('utf-8')),
+                as_attachment=True,
+                filename='extracted_tables.csv',
+                content_type='text/csv'
+            )
+            # Clear session key after download
+            del request.session['tables_json']
+            return response
         return redirect('table_extractor')
 
 @method_decorator(ensure_csrf_cookie, name='dispatch')
@@ -80,6 +88,8 @@ class TextExtractorView(View):
     template_name = 'pdf_extractor/text_extractor.html'
 
     def get(self, request):
+        # Clear previous session data for text
+        request.session.pop('extracted_text', None)
         return render(request, self.template_name, {})
 
     def post(self, request):
@@ -127,6 +137,8 @@ class TextDownloadView(View):
                 filename=filename,
                 content_type='text/plain'
             )
+            # Clear session key after download
+            del request.session['extracted_text']
             return response
         return redirect('text_extractor')
 
