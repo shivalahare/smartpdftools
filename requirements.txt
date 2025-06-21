@@ -1,8 +1,8 @@
 django
-streamlit
 pandas
 pdfplumber
 pillow
 numpy
 matplotlib
 openpyxl
+django-csp
