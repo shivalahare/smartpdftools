@@ -7,6 +7,7 @@
     <meta name="description" content="SmartPDFTools is a free online tool to convert PDF to Excel, extract tables and text, and automate document processing. Fast, secure and easy-to-use.">
     <meta name="keywords" content="PDF, PDF to Excel, PDF table extractor, PDF text extractor, FREE online PDF tools, document processing, AI-powered PDF tools">
     <meta name="author" content="Smart PDF Tools">
+    <meta http-equiv="Content-Security-Policy" content="frame-ancestors 'self' https://www.google.com;">
     <title>{% block title %} Smart PDF Tools | Home{% endblock %}</title>
     <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon" >
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
@@ -20,6 +21,8 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('consent', 'default', {
         'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
         'analytics_storage': 'denied',
         'functionality_storage': 'denied',
         'personalization_storage': 'denied',
