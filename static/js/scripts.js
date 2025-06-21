@@ -143,6 +143,16 @@ document.addEventListener("DOMContentLoaded", () => {
     acceptBtn.addEventListener("click", () => {
       localStorage.setItem("cookieConsent", "accepted");
       cookieConsent.classList.remove("show");
+      // Grant Google consent
+      if (typeof gtag === "function") {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'analytics_storage': 'granted',
+          'functionality_storage': 'granted',
+          'personalization_storage': 'granted',
+          'security_storage': 'granted'
+        });
+      }
       setTimeout(() => {
         cookieConsent.remove();
       }, 500);
