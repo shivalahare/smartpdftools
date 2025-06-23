@@ -9,6 +9,7 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('extractor/', include('pdf_extractor.urls')),
     path('converter/', include('pdf_converter.urls')),
+    path('editor/', include('pdf_editor.urls')),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

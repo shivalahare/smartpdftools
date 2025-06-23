@@ -1,0 +1,56 @@
+<!-- filepath: c:\Users\shiva\Projects\Smart PDF Tools\templates\pdf_tools\pdf_merger.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}PDF Merger - Combine Multiple PDFs{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pdf_editor.css' %}">
+{% endblock %}
+{% block content %}
+<div class="header">
+    <h1>📎 PDF Merger</h1>
+    <p>Combine multiple PDF files into a single document. Drag and drop or select files, arrange their order, and merge with one click!</p>
+</div>
+<div class="main-card">
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        <a href="{{ download_url }}" class="btn btn-success">⬇️ Download Merged PDF</a>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data" id="mergeForm">
+        {% csrf_token %}
+        <div class="upload-section">
+            <div class="upload-area" onclick="document.getElementById('pdf_files').click()">
+                <div class="upload-icon">📄</div>
+                <div class="upload-text">Click to upload or drag and drop PDF files</div>
+                <div class="upload-subtext">Select at least 2 PDF files</div>
+                <input type="file" name="pdf_files" id="pdf_files" class="file-input" multiple accept=".pdf">
+            </div>
+        </div>
+        <button type="submit" class="btn">➕ Merge PDFs</button>
+    </form>
+</div>
+<div class="instructions-section">
+    <h2>How to Merge PDFs</h2>
+    <ol class="instructions-list">
+        <li>Click the upload area or drag and drop your PDF files.</li>
+        <li>Arrange files in your desired order (coming soon).</li>
+        <li>Click <strong>Merge PDFs</strong> to combine them.</li>
+        <li>Download your merged PDF.</li>
+    </ol>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+const uploadArea = document.querySelector('.upload-area');
+const fileInput = document.getElementById('pdf_files');
+uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+uploadArea.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    fileInput.files = e.dataTransfer.files;
+});
+</script>
+{% endblock %}

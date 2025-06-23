@@ -10,3 +10,5 @@ fpdf
 docx2pdf
 pdf2image
 xlrd
+pypdf
+PyPDF2
