@@ -1,0 +1,209 @@
+<!-- filepath: c:\Users\shiva\Projects\Smart PDF Tools\templates\pdf_converter\word_to_pdf.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Word to PDF Converter - Preserve Formatting, Images & Layouts{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/word_to_pdf.css' %}">
+    <style>
+        /* SEO/Instruction Section Styles */
+        .instructions-section, .video-section, .faq-section {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 32px 24px;
+            margin: 32px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .instructions-section h2,
+        .video-section h2,
+        .faq-section h2 {
+            color: #334155;
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+        .instructions-list {
+            list-style: decimal inside;
+            color: #475569;
+            margin-bottom: 0;
+        }
+        .video-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 16px;
+        }
+        .video-wrapper iframe, .video-wrapper video {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+        .faq-section details {
+            margin-bottom: 12px;
+            background: #fff;
+            border-radius: 6px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .faq-section summary {
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+        }
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="header">
+        <h1>📝 Word to PDF Converter</h1>
+        <p>
+            Convert Word documents (.doc, .docx) to PDF while preserving all formatting, images, and layouts. Upload your file and get a high-quality PDF instantly.
+        </p>
+        <p>
+            <strong>Ideal for students, professionals, and anyone needing reliable Word to PDF conversion with full fidelity.</strong>
+        </p>
+    </div>
+
+    <div class="main-card">
+        {% if error %}
+        <div class="alert alert-error">
+            <strong>❌ Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        {% if success %}
+        <div class="alert alert-success">
+            <strong>✅ Success:</strong> {{ success }}
+        </div>
+        {% endif %}
+
+        <div class="upload-section">
+            <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                {% csrf_token %}
+                <div class="upload-area" onclick="document.getElementById('word_file').click()">
+                    <div class="upload-icon">📝</div>
+                    <div class="upload-text">Click to upload or drag and drop</div>
+                    <div class="upload-subtext">Word files only (.doc, .docx, Max 10MB)</div>
+                    <input type="file" name="word_file" id="word_file" class="file-input" accept=".doc,.docx">
+                </div>
+                <button type="submit" class="btn">🚀 Convert to PDF</button>
+            </form>
+
+            <div class="loading" id="loadingDiv">
+                <div class="spinner"></div>
+                <p>Converting your Word document... Please wait</p>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        {% if pdf_url %}
+        <div class="results-section fade-in">
+            <div class="alert alert-success">
+                <strong>🎉 Success:</strong> Your PDF is ready!
+            </div>
+            <div class="download-section">
+                <a href="{{ pdf_url }}" class="btn btn-success" download>💾 Download PDF</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="instructions-section" itemscope itemtype="https://schema.org/HowTo">
+        <h2 itemprop="name">How to Convert Word to PDF Online</h2>
+        <ol class="instructions-list" itemprop="step">
+            <li>Click <strong>Upload</strong> or drag and drop your Word file (.doc or .docx).</li>
+            <li>Click <strong>Convert to PDF</strong> to start the conversion.</li>
+            <li>Wait for the tool to process your file.</li>
+            <li>Download your converted PDF.</li>
+        </ol>
+        <p style="margin-top: 16px; color: #64748b;">
+            No registration required. Files are processed securely and deleted automatically.
+        </p>
+    </div>
+
+    <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+            <summary>Is this Word to PDF converter free?</summary>
+            <div>Yes, it's completely free to use.</div>
+        </details>
+        <details>
+            <summary>Will my formatting and images be preserved?</summary>
+            <div>Yes, all formatting, images, and layouts are preserved in the PDF.</div>
+        </details>
+        <details>
+            <summary>Are my files safe?</summary>
+            <div>All files are processed securely and deleted automatically after conversion.</div>
+        </details>
+        <details>
+            <summary>What Word formats are supported?</summary>
+            <div>Both .doc and .docx files are supported.</div>
+        </details>
+    </div>
+{% endblock %}
+{% block extra_js %}
+    <script>
+        // File upload and loading animation logic (similar to table_extractor.html)
+        const uploadArea = document.querySelector('.upload-area');
+        const fileInput = document.getElementById('word_file');
+        const uploadForm = document.getElementById('uploadForm');
+        const loadingDiv = document.getElementById('loadingDiv');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && (files[0].name.endsWith('.doc') || files[0].name.endsWith('.docx'))) {
+                fileInput.files = files;
+                updateFileName(files[0].name);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                updateFileName(e.target.files[0].name);
+            }
+        });
+
+        function updateFileName(fileName) {
+            const uploadText = document.querySelector('.upload-text');
+            uploadText.innerHTML = `<strong>📝 ${fileName}</strong>`;
+            uploadText.style.color = '#667eea';
+        }
+
+        uploadForm.addEventListener('submit', (e) => {
+            const file = fileInput.files[0];
+            if (!file) {
+                e.preventDefault();
+                alert('Please select a Word file first!');
+                return;
+            }
+            if (!(file.name.endsWith('.doc') || file.name.endsWith('.docx'))) {
+                e.preventDefault();
+                alert('Please select a valid Word file!');
+                return;
+            }
+            loadingDiv.style.display = 'block';
+            document.querySelector('.upload-section form').style.display = 'none';
+            let progress = 0;
+            const progressBar = document.getElementById('progressBar');
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 90) progress = 90;
+                progressBar.style.width = progress + '%';
+            }, 200);
+            setTimeout(() => {
+                clearInterval(interval);
+                progressBar.style.width = '100%';
+            }, 10000);
+        });
+    </script>
+{% endblock %}

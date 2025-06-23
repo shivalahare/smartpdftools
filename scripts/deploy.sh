@@ -79,6 +79,25 @@ fi
 echo "Adding application user to www-data group..."
 sudo -n usermod -a -G www-data $(whoami)
 
+
+# 0.1. Ensure system dependencies are installed
+echo "Checking for required system packages: libreoffice, poppler-utils..."
+
+install_if_missing() {
+    PKG="$1"
+    if ! dpkg -s "$PKG" >/dev/null 2>&1; then
+        echo "Installing $PKG..."
+        sudo -n apt-get update
+        sudo -n apt-get install -y "$PKG"
+    else
+        echo "$PKG is already installed."
+    fi
+}
+
+install_if_missing libreoffice
+install_if_missing poppler-utils
+
+
 # 10. Restart services
 echo "Restarting Application Services..."
 sudo -n /bin/systemctl restart gunicorn.service

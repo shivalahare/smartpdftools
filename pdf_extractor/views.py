@@ -20,8 +20,7 @@ class TableExtractorView(View):
     template_name = 'pdf_extractor/table_extractor.html'
 
     def get(self, request):
-        # Clear previous session data for tables
-        request.session.pop('tables_json', None)
+        request.session.pop('tables_file', None)
         return render(request, self.template_name, {})
 
     def post(self, request):
@@ -49,10 +48,12 @@ class TableExtractorView(View):
         if all_tables:
             total_rows = sum(len(df) for df in all_tables)
             total_cells = sum(df.size for df in all_tables)
-            # Store tables as JSON-serializable data in session
-            tables_json = [df.to_dict(orient='split') for df in all_tables]
-            request.session['tables_json'] = json.dumps(tables_json)
             html_tables = [df.to_html(classes='data', index=False) for df in all_tables]
+            # Save to temp file
+            unique_id = uuid.uuid4().hex
+            temp_csv_path = TEMP_DIR / f"tables_{unique_id}.csv"
+            pd.concat(all_tables, ignore_index=True).to_csv(temp_csv_path, index=False)
+            request.session['tables_file'] = str(temp_csv_path)
             context.update({
                 'tables': html_tables,
                 'has_tables': True,
@@ -66,20 +67,20 @@ class TableExtractorView(View):
 
 class TableDownloadView(View):
     def get(self, request):
-        tables_json = request.session.get('tables_json')
-        if tables_json:
-            tables = [pd.DataFrame(**tbl) for tbl in json.loads(tables_json)]
-            csv_buffer = io.StringIO()
-            pd.concat(tables, ignore_index=True).to_csv(csv_buffer, index=False)
-            csv_buffer.seek(0)
+        temp_csv_path = request.session.get('tables_file')
+        if temp_csv_path and os.path.exists(temp_csv_path):
             response = FileResponse(
-                io.BytesIO(csv_buffer.getvalue().encode('utf-8')),
+                open(temp_csv_path, 'rb'),
                 as_attachment=True,
                 filename='extracted_tables.csv',
                 content_type='text/csv'
             )
-            # Clear session key after download
-            del request.session['tables_json']
+            # Delete file and session key after download
+            try:
+                os.remove(temp_csv_path)
+            except Exception:
+                pass
+            del request.session['tables_file']
             return response
         return redirect('table_extractor')
 
@@ -88,8 +89,7 @@ class TextExtractorView(View):
     template_name = 'pdf_extractor/text_extractor.html'
 
     def get(self, request):
-        # Clear previous session data for text
-        request.session.pop('extracted_text', None)
+        request.session.pop('text_file', None)
         return render(request, self.template_name, {})
 
     def post(self, request):
@@ -113,7 +113,11 @@ class TextExtractorView(View):
             full_text = "\n\n".join(
                 f"--- Page {t['page']} ---\n{t['text']}" for t in all_text if t['text']
             )
-            request.session['extracted_text'] = full_text
+            unique_id = uuid.uuid4().hex
+            temp_txt_path = TEMP_DIR / f"text_{unique_id}.txt"
+            with open(temp_txt_path, 'w', encoding='utf-8') as f:
+                f.write(full_text)
+            request.session['text_file'] = str(temp_txt_path)
             context.update({
                 'all_text': all_text,
                 'has_text': True,
@@ -127,18 +131,21 @@ class TextExtractorView(View):
 
 class TextDownloadView(View):
     def get(self, request):
-        text_data = request.session.get('extracted_text')
-        if text_data:
+        temp_txt_path = request.session.get('text_file')
+        if temp_txt_path and os.path.exists(temp_txt_path):
             filename = f"extracted_text_{uuid.uuid4().hex[:8]}.txt"
-            file_obj = io.BytesIO(text_data.encode('utf-8'))
             response = FileResponse(
-                file_obj,
+                open(temp_txt_path, 'rb'),
                 as_attachment=True,
                 filename=filename,
                 content_type='text/plain'
             )
-            # Clear session key after download
-            del request.session['extracted_text']
+            # Delete file and session key after download
+            try:
+                os.remove(temp_txt_path)
+            except Exception:
+                pass
+            del request.session['text_file']
             return response
         return redirect('text_extractor')
 

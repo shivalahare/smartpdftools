@@ -6,3 +6,8 @@ numpy
 matplotlib
 openpyxl
 django-csp
+fpdf
+docx2pdf
+pdf2image
+xlrd
+pythoncom

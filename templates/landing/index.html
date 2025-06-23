@@ -61,9 +61,41 @@
                 <a href="{% url 'text_extractor' %}" class="tool-button">Extract Text Now</a>
             </div>
 
+            
+            <!-- Excel to PDF -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-active">Live</span>
+                <span class="tool-icon">📈</span>
+                <h3 class="tool-title">Excel to PDF</h3>
+                <p class="tool-description">Convert Excel spreadsheets to PDF with formatting preservation and custom layouts.</p>
+                <ul class="tool-features">
+                    <li>Formatting preservation</li>
+                    <li>Multiple sheets support</li>
+                    <li>Custom page layouts</li>
+                    <li>Chart conversion</li>
+                </ul>
+                <a href="{% url 'excel_to_pdf' %}" class="tool-button">Convert Excel to PDF Now</a>
+            </div>
+
+            <!-- Word to PDF -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-active">Live</span>
+                <span class="tool-icon">📄</span>
+                <h3 class="tool-title">Word to PDF</h3>
+                <p class="tool-description">Convert Word documents to PDF while maintaining all formatting, images, and layouts.</p>
+                <ul class="tool-features">
+                    <li>Perfect formatting</li>
+                    <li>Image preservation</li>
+                    <li>Hyperlink support</li>
+                    <li>Batch conversion</li>
+                </ul>
+                <a href="{% url 'word_to_pdf' %}" class="tool-button">Convert Word to PDF Now</a>
+            </div>
+
+
             <!-- PDF to Image Converter -->
             <div class="tool-card animate-on-scroll">
-                <span class="status-badge status-beta">Beta</span>
+                <span class="status-badge status-active">Live</span>
                 <span class="tool-icon">🖼️</span>
                 <h3 class="tool-title">PDF to Image</h3>
                 <p class="tool-description">Convert PDF pages to high-quality images in various formats (PNG, JPG, WEBP).</p>
@@ -73,7 +105,7 @@
                     <li>Batch conversion</li>
                     <li>Custom DPI settings</li>
                 </ul>
-                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+                <a href="{% url 'pdf_to_image' %}" class="tool-button">Convert PDF to Image Now</a>
             </div>
 
             <!-- PDF Merger -->
@@ -117,36 +149,6 @@
                     <li>Image enhancement</li>
                     <li>Multi-page scanning</li>
                     <li>OCR integration</li>
-                </ul>
-                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
-            </div>
-
-            <!-- Excel to PDF -->
-            <div class="tool-card animate-on-scroll">
-                <span class="status-badge status-coming">Coming Soon</span>
-                <span class="tool-icon">📈</span>
-                <h3 class="tool-title">Excel to PDF</h3>
-                <p class="tool-description">Convert Excel spreadsheets to PDF with formatting preservation and custom layouts.</p>
-                <ul class="tool-features">
-                    <li>Formatting preservation</li>
-                    <li>Multiple sheets support</li>
-                    <li>Custom page layouts</li>
-                    <li>Chart conversion</li>
-                </ul>
-                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
-            </div>
-
-            <!-- Word to PDF -->
-            <div class="tool-card animate-on-scroll">
-                <span class="status-badge status-coming">Coming Soon</span>
-                <span class="tool-icon">📄</span>
-                <h3 class="tool-title">Word to PDF</h3>
-                <p class="tool-description">Convert Word documents to PDF while maintaining all formatting, images, and layouts.</p>
-                <ul class="tool-features">
-                    <li>Perfect formatting</li>
-                    <li>Image preservation</li>
-                    <li>Hyperlink support</li>
-                    <li>Batch conversion</li>
                 </ul>
                 <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
             </div>
