@@ -10,4 +10,3 @@ fpdf
 docx2pdf
 pdf2image
 xlrd
-pythoncom
