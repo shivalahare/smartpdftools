@@ -4,6 +4,51 @@
 {% block title %}PDF Splitter - Split PDF by Page Range{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/pdf_editor.css' %}">
+<style>
+    /* SEO/Instruction Section Styles */
+    .instructions-section, .video-section, .faq-section {
+        background: #f8fafc;
+        border-radius: 10px;
+        padding: 32px 24px;
+        margin: 32px 0;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .instructions-section h2,
+    .video-section h2,
+    .faq-section h2 {
+        color: #334155;
+        margin-bottom: 16px;
+        font-size: 1.5rem;
+    }
+    .instructions-list {
+        list-style: decimal inside;
+        color: #475569;
+        margin-bottom: 0;
+    }
+    .video-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 16px;
+    }
+    .video-wrapper iframe, .video-wrapper video {
+        max-width: 100%;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .faq-section details {
+        margin-bottom: 12px;
+        background: #fff;
+        border-radius: 6px;
+        padding: 12px 16px;
+        border: 1px solid #e2e8f0;
+    }
+    .faq-section summary {
+        font-weight: 600;
+        color: #475569;
+        cursor: pointer;
+    }
+</style>
 {% endblock %}
 {% block content %}
 <div class="header">
@@ -12,30 +57,48 @@
 </div>
 <div class="main-card">
     {% if error %}
-        <div class="alert alert-error">{{ error }}</div>
+        <div class="alert alert-error"><strong>❌ Error:</strong> {{ error }}</div>
     {% endif %}
     {% if success %}
-        <div class="alert alert-success">{{ success }}</div>
-        {% for url, name in split_downloads %}
-            <a href="{{ url }}" class="btn btn-success" style="margin: 5px 0;">⬇️ Download {{ name }}</a><br>
-        {% endfor %}
+        <div class="alert alert-success"><strong>🎉 Success:</strong> {{ success }}</div>
     {% endif %}
-    <form method="post" enctype="multipart/form-data" id="splitForm">
-        {% csrf_token %}
-        <div class="upload-section">
+
+    <div class="upload-section">
+        <form method="post" enctype="multipart/form-data" id="splitForm">
+            {% csrf_token %}
             <div class="upload-area" onclick="document.getElementById('pdf_file').click()">
                 <div class="upload-icon">📄</div>
                 <div class="upload-text">Click to upload or drag and drop a PDF file</div>
                 <div class="upload-subtext">Select a PDF to split</div>
+                <div class="file-names" style="margin-top:8px; color:#2563eb;"></div>
                 <input type="file" name="pdf_file" id="pdf_file" class="file-input" accept=".pdf">
             </div>
+            <div style="margin: 12px 0;">
+                <label for="page_ranges" style="color:#64748b;">Page ranges (e.g. 1-2,4,6-8):</label>
+                <input type="text" name="page_ranges" id="page_ranges" class="input-range" placeholder="1-2,4,6-8">
+            </div>
+            <button type="submit" class="btn">✂️ Split PDF</button>
+        </form>
+        <div class="loading" id="loadingDiv" style="display:none;">
+            <div class="spinner"></div>
+            <p>Splitting your PDF... Please wait</p>
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
         </div>
-        <div style="margin: 12px 0;">
-            <label for="page_ranges" style="color:#64748b;">Page ranges (e.g. 1-2,4,6-8):</label>
-            <input type="text" name="page_ranges" id="page_ranges" class="input-range" placeholder="1-2,4,6-8" required>
-        </div>
-        <button type="submit" class="btn">✂️ Split PDF</button>
-    </form>
+    </div>
+
+    {% if success and split_downloads %}
+    <div class="download-section">
+        <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Your Split PDFs</h3>
+        {% for url, name in split_downloads %}
+            <a href="{{ url }}" class="btn btn-success" style="margin: 5px 0;">💾 Download {{ name }}</a><br>
+        {% endfor %}
+        {% if zip_download_url %}
+            <a href="{{ zip_download_url }}" class="btn btn-success" style="margin-top:10px;">🗜️ Download All as ZIP</a>
+        {% endif %}
+    </div>
+    {% endif %}
 </div>
 <div class="instructions-section">
     <h2>How to Split a PDF</h2>
@@ -46,17 +109,78 @@
         <li>Download your split PDFs.</li>
     </ol>
 </div>
+<div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+        <summary>Is this PDF splitter free?</summary>
+        <div>Yes, this tool is completely free to use with no hidden charges.</div>
+    </details>
+    <details>
+        <summary>Are my PDF files safe?</summary>
+        <div>All files are processed securely and deleted automatically after splitting. We do not store your data.</div>
+    </details>
+    <details>
+        <summary>Can I split password-protected PDFs?</summary>
+        <div>Currently, password-protected PDFs are not supported.</div>
+    </details>
+    <details>
+        <summary>How many splits can I make at once?</summary>
+        <div>You can split into up to 10 files at a time.</div>
+    </details>
+</div>
 {% endblock %}
 {% block extra_js %}
 <script>
 const uploadArea = document.querySelector('.upload-area');
 const fileInput = document.getElementById('pdf_file');
+const splitForm = document.getElementById('splitForm');
+const loadingDiv = document.getElementById('loadingDiv');
+const progressBar = document.getElementById('progressBar');
+const fileNamesDiv = document.querySelector('.file-names');
+
 uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
 uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
 uploadArea.addEventListener('drop', e => {
     e.preventDefault();
     uploadArea.classList.remove('dragover');
     fileInput.files = e.dataTransfer.files;
+    showFileNames(fileInput.files);
 });
+
+fileInput.addEventListener('change', () => {
+    showFileNames(fileInput.files);
+});
+
+splitForm.addEventListener('submit', (e) => {
+    if (!fileInput.files.length) {
+        e.preventDefault();
+        alert('Please select a PDF file!');
+        return;
+    }
+    loadingDiv.style.display = 'flex';
+    splitForm.style.display = 'none';
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += Math.random() * 15;
+        if (progress > 90) progress = 90;
+        progressBar.style.width = progress + '%';
+    }, 200);
+    setTimeout(() => {
+        clearInterval(interval);
+        progressBar.style.width = '100%';
+    }, 10000);
+});
+
+function showFileNames(files) {
+    if (!files.length) {
+        fileNamesDiv.innerHTML = '';
+        return;
+    }
+    let names = [];
+    for (let i = 0; i < files.length; i++) {
+        names.push(`<span>📄 ${files[i].name}</span>`);
+    }
+    fileNamesDiv.innerHTML = names.join('<br>');
+}
 </script>
 {% endblock %}

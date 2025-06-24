@@ -4,33 +4,106 @@
 {% block title %}PDF Merger - Combine Multiple PDFs{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/pdf_editor.css' %}">
+<style>
+        /* SEO/Instruction Section Styles */
+        .instructions-section, .video-section, .faq-section {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 32px 24px;
+            margin: 32px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .instructions-section h2,
+        .video-section h2,
+        .faq-section h2 {
+            color: #334155;
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+        .instructions-list {
+            list-style: decimal inside;
+            color: #475569;
+            margin-bottom: 0;
+        }
+        .video-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 16px;
+        }
+        .video-wrapper iframe, .video-wrapper video {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+        .faq-section details {
+            margin-bottom: 12px;
+            background: #fff;
+            border-radius: 6px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .faq-section summary {
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+        }
+    </style>
 {% endblock %}
 {% block content %}
 <div class="header">
-    <h1>📎 PDF Merger</h1>
-    <p>Combine multiple PDF files into a single document. Drag and drop or select files, arrange their order, and merge with one click!</p>
+    <h1>🔗 PDF Merger</h1>
+    <p>
+        Combine multiple PDF files into a single document. Drag and drop or select files, arrange their order, and merge with one click!
+    </p>
 </div>
+
 <div class="main-card">
+    <!-- Error/Success Messages -->
     {% if error %}
-        <div class="alert alert-error">{{ error }}</div>
+    <div class="alert alert-error">
+        <strong>❌ Error:</strong> {{ error }}
+    </div>
     {% endif %}
     {% if success %}
-        <div class="alert alert-success">{{ success }}</div>
-        <a href="{{ download_url }}" class="btn btn-success">⬇️ Download Merged PDF</a>
+    <div class="alert alert-success">
+        <strong>🎉 Success:</strong> {{ success }}
+    </div>
     {% endif %}
-    <form method="post" enctype="multipart/form-data" id="mergeForm">
-        {% csrf_token %}
-        <div class="upload-section">
+
+    <!-- Upload Section -->
+    <div class="upload-section">
+        <form method="post" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
             <div class="upload-area" onclick="document.getElementById('pdf_files').click()">
                 <div class="upload-icon">📄</div>
-                <div class="upload-text">Click to upload or drag and drop PDF files</div>
-                <div class="upload-subtext">Select at least 2 PDF files</div>
+                <div class="upload-text">Click to upload or drag and drop</div>
+                <div class="upload-subtext">PDF files only (Select at least 2)</div>
+                <div class="file-names" style="margin-top:8px; color:#2563eb;"></div>
                 <input type="file" name="pdf_files" id="pdf_files" class="file-input" multiple accept=".pdf">
             </div>
+            <button type="submit" class="btn">➕ Merge PDFs</button>
+        </form>
+
+        <!-- Loading Animation -->
+        <div class="loading" id="loadingDiv" style="display:none;">
+            <div class="spinner"></div>
+            <p>Merging your PDFs... Please wait</p>
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
         </div>
-        <button type="submit" class="btn">➕ Merge PDFs</button>
-    </form>
+    </div>
+
+    <!-- Download Section -->
+    {% if success and download_url %}
+    <div class="download-section">
+        <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Your Merged PDF</h3>
+        <a href="{{ download_url }}" class="btn btn-success">💾 Download Merged PDF</a>
+    </div>
+    {% endif %}
 </div>
+
 <div class="instructions-section">
     <h2>How to Merge PDFs</h2>
     <ol class="instructions-list">
@@ -39,18 +112,84 @@
         <li>Click <strong>Merge PDFs</strong> to combine them.</li>
         <li>Download your merged PDF.</li>
     </ol>
+    <p style="margin-top: 16px; color: #64748b;">
+        No registration required. Your files are processed securely and deleted automatically.
+    </p>
+</div>
+<div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+        <summary>Is this PDF merger free?</summary>
+        <div>Yes, this tool is completely free to use with no hidden charges.</div>
+    </details>
+    <details>
+        <summary>Are my PDF files safe?</summary>
+        <div>All files are processed securely and deleted automatically after merging. We do not store your data.</div>
+    </details>
+    <details>
+        <summary>Can I merge password-protected PDFs?</summary>
+        <div>Currently, password-protected PDFs are not supported.</div>
+    </details>
+    <details>
+        <summary>How many PDFs can I merge at once?</summary>
+        <div>You can merge up to 10 PDF files at a time.</div>
+    </details>
 </div>
 {% endblock %}
 {% block extra_js %}
 <script>
 const uploadArea = document.querySelector('.upload-area');
 const fileInput = document.getElementById('pdf_files');
+const uploadForm = document.getElementById('uploadForm');
+const loadingDiv = document.getElementById('loadingDiv');
+const progressBar = document.getElementById('progressBar');
+const fileNamesDiv = document.querySelector('.file-names');
+
+// Show file names when files are selected
+fileInput.addEventListener('change', () => {
+    showFileNames(fileInput.files);
+});
+
+// Drag and drop functionality
 uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
 uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
 uploadArea.addEventListener('drop', e => {
     e.preventDefault();
     uploadArea.classList.remove('dragover');
     fileInput.files = e.dataTransfer.files;
+    showFileNames(fileInput.files);
+});
+
+function showFileNames(files) {
+    if (!files.length) {
+        fileNamesDiv.innerHTML = '';
+        return;
+    }
+    let names = [];
+    for (let i = 0; i < files.length; i++) {
+        names.push(`<span>📄 ${files[i].name}</span>`);
+    }
+    fileNamesDiv.innerHTML = names.join('<br>');
+}
+
+uploadForm.addEventListener('submit', (e) => {
+    if (!fileInput.files.length || fileInput.files.length < 2) {
+        e.preventDefault();
+        alert('Please select at least 2 PDF files!');
+        return;
+    }
+    loadingDiv.style.display = 'flex';
+    uploadForm.style.display = 'none';
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += Math.random() * 15;
+        if (progress > 90) progress = 90;
+        progressBar.style.width = progress + '%';
+    }, 200);
+    setTimeout(() => {
+        clearInterval(interval);
+        progressBar.style.width = '100%';
+    }, 10000);
 });
 </script>
 {% endblock %}

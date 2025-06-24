@@ -1,8 +1,9 @@
 from django.shortcuts import render, redirect
 from django.views import View
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, HttpResponse
 import os
 import uuid
+import zipfile
 from pypdf import PdfReader, PdfWriter
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -10,7 +11,7 @@ TEMP_OUTPUT_DIR = os.path.join(BASE_DIR, "temp_dir")
 os.makedirs(TEMP_OUTPUT_DIR, exist_ok=True)
 
 class PDFMergerView(View):
-    template_name = 'pdf_tools/pdf_merger.html'
+    template_name = 'pdf_editor/pdf_merger.html'
 
     def get(self, request):
         request.session.pop('merged_pdf', None)
@@ -58,10 +59,11 @@ class PDFMergerDownloadView(View):
         raise Http404("File not found.")
 
 class PDFSplitterView(View):
-    template_name = 'pdf_tools/pdf_splitter.html'
+    template_name = 'pdf_editor/pdf_splitter.html'
 
     def get(self, request):
         request.session.pop('split_files', None)
+        request.session.pop('split_zip', None)
         return render(request, self.template_name)
 
     def post(self, request):
@@ -70,9 +72,6 @@ class PDFSplitterView(View):
         page_ranges = request.POST.get('page_ranges', '').strip()
         if not pdf_file or not pdf_file.name.endswith('.pdf'):
             context['error'] = "Please upload a valid PDF file."
-            return render(request, self.template_name, context)
-        if not page_ranges:
-            context['error'] = "Please specify page ranges (e.g., 1-2,4,6-8)."
             return render(request, self.template_name, context)
 
         unique_id = str(uuid.uuid4())
@@ -84,30 +83,45 @@ class PDFSplitterView(View):
         split_files = []
         try:
             reader = PdfReader(temp_pdf_path)
-            ranges = []
-            for part in page_ranges.split(','):
-                if '-' in part:
-                    start, end = part.split('-')
-                    ranges.append((int(start), int(end)))
-                else:
-                    page = int(part)
-                    ranges.append((page, page))
+            num_pages = len(reader.pages)
+            # If no page_ranges or "all", split every page
+            if not page_ranges or page_ranges.lower() == "all":
+                ranges = [(i+1, i+1) for i in range(num_pages)]
+            else:
+                ranges = []
+                for part in page_ranges.split(','):
+                    if '-' in part:
+                        start, end = part.split('-')
+                        ranges.append((int(start), int(end)))
+                    else:
+                        page = int(part)
+                        ranges.append((page, page))
             for idx, (start, end) in enumerate(ranges, 1):
                 writer = PdfWriter()
                 for i in range(start-1, end):
-                    if 0 <= i < len(reader.pages):
+                    if 0 <= i < num_pages:
                         writer.add_page(reader.pages[i])
                 split_path = os.path.join(TEMP_OUTPUT_DIR, f"split_{unique_id}_{idx}.pdf")
                 with open(split_path, 'wb') as out_f:
                     writer.write(out_f)
                 split_files.append(split_path)
             os.remove(temp_pdf_path)
+
+            # Create ZIP file
+            zip_path = os.path.join(TEMP_OUTPUT_DIR, f"split_{unique_id}_all.zip")
+            with zipfile.ZipFile(zip_path, 'w') as zipf:
+                for idx, split_path in enumerate(split_files, 1):
+                    arcname = f"split_part_{idx}.pdf"
+                    zipf.write(split_path, arcname)
             request.session['split_files'] = split_files
+            request.session['split_zip'] = zip_path
+
             context['success'] = "PDF split successfully! Download your files below."
             context['split_downloads'] = [
                 (f"/editor/split/download/{idx}/", f"split_part_{idx}.pdf")
                 for idx in range(1, len(split_files)+1)
             ]
+            context['zip_download_url'] = "/editor/split/download_zip/"
         except Exception as e:
             context['error'] = f"Split failed: {e}"
             if os.path.exists(temp_pdf_path):
@@ -133,3 +147,16 @@ class PDFSplitterDownloadView(View):
         except Exception:
             pass
         raise Http404("File not found.")
+
+class PDFSplitterZipDownloadView(View):
+    def get(self, request):
+        zip_path = request.session.get('split_zip')
+        if zip_path and os.path.exists(zip_path):
+            response = FileResponse(open(zip_path, 'rb'), as_attachment=True, filename="split_pdfs.zip")
+            try:
+                os.remove(zip_path)
+            except Exception:
+                pass
+            request.session.pop('split_zip', None)
+            return response
+        raise Http404("ZIP file not found.")
