@@ -1,7 +1,10 @@
 {% extends 'base.html' %}
 {% load static %}
-
-{% block title %}About Us | Smart PDF Tools{% endblock %}
+{% block title %}About Us - Smart PDF Tools{% endblock %}
+{% block og_title %}About Us - Smart PDF Tools{% endblock %}
+{% block meta_description %}Learn more about Smart PDF Tools — our mission, technology, and the team behind the best free online PDF utilities.{% endblock %}
+{% block og_description %}Meet the creators of Smart PDF Tools. Our goal is to simplify document conversion, editing, and sharing.{% endblock %}
+{% block meta_keywords %}About Smart PDF Tools, PDF team, PDF company, about our PDF tools, free pdf software team{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/about.css' %}">
@@ -17,14 +20,24 @@
     <div class="about-section mission animate-on-scroll">
         <div class="section-icon">🎯</div>
         <h2>Our Mission</h2>
-        <p>We strive to make document processing simple, efficient, and accessible to everyone through cutting-edge AI technology and user-friendly tools.</p>
+            <p>
+                At Smart PDF Tools, our mission is to revolutionize how individuals and businesses interact with documents. 
+                We empower users by providing seamless, AI-powered tools that make document conversion, extraction, and editing not only fast and reliable but also completely secure. 
+                Our goal is to eliminate complexity from everyday document workflows and deliver a user experience that is intuitive, accessible, and efficient — all at no cost.
+            </p>
     </div>
 
     <div class="about-section story animate-on-scroll">
         <div class="section-icon">📖</div>
         <h2>Our Story</h2>
-        <p>Started in 2023, Smart PDF Tools was born from a simple idea: document processing shouldn't be complicated. We've grown from a simple PDF converter to a comprehensive suite of intelligent document tools.</p>
+        <p>
+            Founded in 2023, Smart PDF Tools was born from a shared frustration with clunky, expensive, and privacy-invading document software. 
+            What started as a basic PDF converter has grown into a full suite of intelligent tools powered by cutting-edge machine learning. 
+            Today, we're helping thousands of users across the globe simplify their PDF tasks — from students converting assignments to businesses automating workflows. 
+            With every feature we build, our vision remains clear: smart tools for smart documents.
+        </p>
     </div>
+
 
     <div class="values-grid">
         <h2 class="values-title">Our Values</h2>

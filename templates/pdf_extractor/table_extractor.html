@@ -1,6 +1,17 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}PDF Table Extractor - Extract Tables from PDF to CSV, Excel, Google Sheets{% endblock %}
+{% block og_title %}PDF Table Extractor - Extract Tables from PDF to CSV, Excel, Google Sheets{% endblock %}
+{% block meta_description %}
+    Extract tables from PDF files easily with our online PDF Table Extractor. Convert complex documents into clean, structured CSV files for analysis or import into Excel and Google Sheets.
+{% endblock %}
+{% block og_description %}
+    Extract tables from PDF files easily with our online PDF Table Extractor. Convert complex documents into clean, structured CSV files for analysis or import into Excel and Google Sheets.
+{% endblock %}
+{% block meta_keywords %}
+   "PDF table extractor, extract tables from PDF, PDF to CSV, PDF to Excel, PDF to Google Sheets, online PDF tools"
+{% endblock %}
+
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/table_extractor.css' %}">
     <style>

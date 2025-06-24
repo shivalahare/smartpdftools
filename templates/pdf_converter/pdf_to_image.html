@@ -1,7 +1,17 @@
 <!-- filepath: c:\Users\shiva\Projects\Smart PDF Tools\templates\pdf_converter\pdf_to_image.html -->
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}PDF to Image Converter - High Quality PNG, JPG, WEBP{% endblock %}
+{% block title %}PDF to Image Converter - Convert PDF to PNG, JPG, WEBP{% endblock %}
+{% block og_title %}PDF to Image Converter - Convert PDF to PNG, JPG, WEBP{% endblock %}
+{% block meta_description %}
+    Convert PDF pages to high-quality images in PNG, JPG, or WEBP format. Upload your PDF and download images for each page—perfect for sharing, archiving, or presentations.
+{% endblock %}
+{% block og_description %}
+    Convert PDF pages to high-quality images in PNG, JPG, or WEBP format. Upload your PDF and download images for each page—perfect for sharing, archiving, or presentations.
+{% endblock %}
+{% block meta_keywords %}
+    PDF to Image, Convert PDF to Image, Online PDF Tools, PDF Converter, Free PDF Tools, Image Converter
+{% endblock %}
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/pdf_to_image.css' %}">
     <style>

@@ -1,7 +1,17 @@
 <!-- filepath: c:\Users\shiva\Projects\Smart PDF Tools\templates\pdf_converter\word_to_pdf.html -->
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Word to PDF Converter - Preserve Formatting, Images & Layouts{% endblock %}
+{% block title %}Word to PDF Converter - Convert DOC/DOCX to PDF Online{% endblock %}
+{% block og_title %}Word to PDF Converter - Convert DOC/DOCX to PDF Online{% endblock %}
+{% block meta_description %}
+    Convert Word documents (.doc, .docx) to PDF while preserving all formatting, images, and layouts. Upload your file and get a high-quality PDF instantly.
+{% endblock %}
+{% block og_description %}
+    Convert Word documents (.doc, .docx) to PDF while preserving all formatting, images, and layouts. Upload your file and get a high-quality PDF instantly.
+{% endblock %}
+{% block meta_keywords %}
+    Word to PDF, Convert Word to PDF, Online Word Tools, Word Converter, Free Word Tools, PDF Converter
+{% endblock %}
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/word_to_pdf.css' %}">
     <style>
@@ -52,7 +62,7 @@
 {% endblock %}
 {% block content %}
     <div class="header">
-        <h1>📝 Word to PDF Converter</h1>
+        <h1><span aria-hidden="true">📝</span> Word to PDF Converter</h1>
         <p>
             Convert Word documents (.doc, .docx) to PDF while preserving all formatting, images, and layouts. Upload your file and get a high-quality PDF instantly.
         </p>
