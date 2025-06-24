@@ -12,3 +12,4 @@ pdf2image
 xlrd
 pypdf
 PyPDF2
+pytesseract

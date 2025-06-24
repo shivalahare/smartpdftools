@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}OCR Text Recognition - Extract Text from Images & Scanned PDFs{% endblock %}
+{% block og_title %}OCR Text Recognition - Extract Text from Images & Scanned PDFs{% endblock %}
+{% block meta_description %}Extract text from images and scanned PDF documents using advanced OCR technology. Free, secure, and easy to use!{% endblock %}
+{% block og_description %}Extract text from images and scanned PDF documents using advanced OCR technology. Free, secure, and easy to use!{% endblock %}
+{% block meta_keywords %}OCR, text recognition, extract text from image, scanned PDF, free OCR tool, online OCR, PDF OCR{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pdf_recognition.css' %}">
+    <style>
+        .text-preview { background: #f8fafc; border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+        .page-label { color: #64748b; font-size: 0.95rem; margin-bottom: 8px; font-weight: 600; }
+        .extracted-text { white-space: pre-wrap; color: #374151; font-size: 1rem; }
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="header">
+        <h1>👁️ OCR Text Recognition</h1>
+        <p>
+            Extract text from images and scanned PDF documents using advanced OCR technology. Perfect for digitizing printed documents, receipts, photos, and more.
+        </p>
+        <p>
+            <strong>This tool is ideal for students, researchers, and professionals who need to convert images or scanned PDFs into editable text.</strong>
+        </p>
+    </div>
+    <div class="main-card">
+        {% if error %}
+        <div class="alert alert-error">
+            <strong>❌ Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+        {% if no_text %}
+        <div class="alert alert-warning">
+            <strong>⚠️ No Text Found:</strong> No extractable text was found in your file. Please try a different image or PDF.
+        </div>
+        {% endif %}
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                {% csrf_token %}
+                <div class="upload-area" onclick="document.getElementById('image_file').click()">
+                    <div class="upload-icon">🖼️</div>
+                    <div class="upload-text">Click to upload or drag and drop</div>
+                    <div class="upload-subtext">Images or PDF files (Max 10MB)</div>
+                    <input type="file" name="image_file" id="image_file" class="file-input" accept=".pdf,.png,.jpg,.jpeg,.tiff">
+                </div>
+                <button type="submit" class="btn">🚀 Recognize Text</button>
+            </form>
+            <div class="loading" id="loadingDiv">
+                <div class="spinner"></div>
+                <p>Processing your file... Please wait</p>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        {% if has_text %}
+        <div class="results-section fade-in">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">{{ total_pages }}</div>
+                    <div class="stat-label">Pages Processed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ total_chars }}</div>
+                    <div class="stat-label">Total Characters</div>
+                </div>
+            </div>
+            <div class="alert alert-success">
+                <strong>🎉 Success:</strong> Text recognized successfully! Preview below.
+            </div>
+            <!-- Download Section -->
+            <div class="download-section">
+                <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Your Data</h3>
+                <p style="margin-bottom: 20px; color: #64748b;">All recognized text has been combined into a single TXT file</p>
+                <a href="{% url 'download_ocr_txt' %}" class="btn btn-success">💾 Download TXT</a>
+            </div>
+
+            <div class="section-title">
+                <span>📋</span> Recognized Text Preview
+            </div>
+
+            {% for page in all_text %}
+            <div class="text-preview fade-in">
+                <div class="page-label">Page {{ page.page }}</div>
+                <div class="extracted-text">{{ page.text|linebreaksbr }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- SEO Optimized Instructions Section -->
+    <div class="instructions-section" itemscope itemtype="https://schema.org/HowTo">
+        <h2 itemprop="name">How to Extract Text from Images & Scanned PDFs Online</h2>
+        <ol class="instructions-list" itemprop="step">
+            <li>Click <strong>Upload</strong> or drag and drop your image or PDF file (max 10MB).</li>
+            <li>Click <strong>Recognize Text</strong> to start the OCR process.</li>
+            <li>Wait for the tool to process your file and extract the text.</li>
+            <li>Preview the recognized text below.</li>
+            <li>Download the text as a .txt file for editing or sharing.</li>
+        </ol>
+        <p style="margin-top: 16px; color: #64748b;">
+            No registration required. Your files are processed securely and deleted automatically.
+        </p>
+    </div>
+
+    <!-- Sample Video Section -->
+    <div class="video-section">
+        <h2>Watch: OCR Text Recognition Demo</h2>
+        <div class="video-wrapper">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/4KcAq4wQyqA" title="OCR Text Recognition Demo" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <p style="margin-top: 12px; color: #64748b;">
+            See how easy it is to extract text from images and scanned PDFs using OCR.
+        </p>
+    </div>
+
+    <!-- FAQ Section for SEO and User Help -->
+    <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+            <summary>Is this OCR tool free?</summary>
+            <div>Yes, this tool is completely free to use with no hidden charges.</div>
+        </details>
+        <details>
+            <summary>Are my files safe?</summary>
+            <div>All files are processed securely and deleted automatically after extraction. We do not store your data.</div>
+        </details>
+        <details>
+            <summary>What file formats can I upload?</summary>
+            <div>You can upload PDF, PNG, JPG, JPEG, and TIFF files.</div>
+        </details>
+        <details>
+            <summary>Does it work with handwriting?</summary>
+            <div>This tool supports handwriting recognition, but accuracy may vary depending on the clarity of the writing.</div>
+        </details>
+        <details>
+            <summary>What languages are supported?</summary>
+            <div>Multiple languages are supported. For best results, use clear, high-resolution images.</div>
+        </details>
+    </div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    // File upload functionality (same as text_extractor)
+    const uploadArea = document.querySelector('.upload-area');
+    const fileInput = document.getElementById('image_file');
+    const uploadForm = document.getElementById('uploadForm');
+    const loadingDiv = document.getElementById('loadingDiv');
+
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0 && (
+            files[0].type === 'application/pdf' ||
+            files[0].type.startsWith('image/')
+        )) {
+            fileInput.files = files;
+            updateFileName(files[0].name);
+        }
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            updateFileName(e.target.files[0].name);
+        }
+    });
+    function updateFileName(fileName) {
+        const uploadText = document.querySelector('.upload-text');
+        uploadText.innerHTML = `<strong>🖼️ ${fileName}</strong>`;
+        uploadText.style.color = '#667eea';
+    }
+    uploadForm.addEventListener('submit', (e) => {
+        const file = fileInput.files[0];
+        if (!file) {
+            e.preventDefault();
+            alert('Please select an image or PDF file first!');
+            return;
+        }
+        if (!(file.type === 'application/pdf' || file.type.startsWith('image/'))) {
+            e.preventDefault();
+            alert('Please select a valid image or PDF file!');
+            return;
+        }
+        loadingDiv.style.display = 'block';
+        document.querySelector('.upload-section form').style.display = 'none';
+        let progress = 0;
+        const progressBar = document.getElementById('progressBar');
+        const interval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress > 90) progress = 90;
+            progressBar.style.width = progress + '%';
+        }, 200);
+        setTimeout(() => {
+            clearInterval(interval);
+            progressBar.style.width = '100%';
+        }, 10000);
+    });
+</script>
+{% endblock %}

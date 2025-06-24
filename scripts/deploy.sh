@@ -97,6 +97,7 @@ install_if_missing() {
 install_if_missing libreoffice
 install_if_missing poppler-utils
 install_if_missing ghostscript
+install_if_missing tesseract-ocr
 
 # 10. Restart services
 echo "Restarting Application Services..."

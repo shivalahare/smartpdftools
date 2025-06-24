@@ -28,11 +28,12 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.sitemaps',
     'landing',
+    'accounts',
     'pdf_compressor',
     'pdf_extractor',
     'pdf_converter',
     'pdf_editor',
-    'accounts',
+    'pdf_recognition',
 ]
 
 MIDDLEWARE = [
