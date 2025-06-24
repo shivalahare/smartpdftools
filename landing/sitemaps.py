@@ -7,7 +7,7 @@ class StaticViewSitemap(Sitemap):
 
     def items(self):
         return [
-            "home",           # Your landing page
+            "index",           # Your landing page
             "about",          # Static views
             "contact",        # Static views
             "excel_to_pdf",   # Tool routes
