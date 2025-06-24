@@ -1,5 +1,5 @@
 from django.contrib.sitemaps import Sitemap
-from django.urls import reverse
+from django.urls import reverse, NoReverseMatch
 
 class StaticViewSitemap(Sitemap):
     changefreq = "monthly"
@@ -22,4 +22,7 @@ class StaticViewSitemap(Sitemap):
         ]
 
     def location(self, item):
-        return reverse(item)
+            try:
+                return reverse(item)
+            except NoReverseMatch:
+                return f"/{item}/"  # fallback if route exists without name (or skip it)
