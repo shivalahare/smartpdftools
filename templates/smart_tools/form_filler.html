@@ -1,0 +1,182 @@
+<!-- filepath: templates/smart_tools/form_filler.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Smart Form Filler - AI PDF Form Auto-Fill{% endblock %}
+{% block meta_description %}Automatically fill PDF forms using AI-powered field detection and data mapping. Fast, secure, and free!{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/smart_tools.css' %}">
+<style>
+    .text-preview { background: #f8fafc; border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+    .page-label { color: #64748b; font-size: 0.95rem; margin-bottom: 8px; font-weight: 600; }
+    .extracted-text { white-space: pre-wrap; color: #374151; font-size: 1rem; }
+    .video-wrapper { max-width: 100%; height: auto; margin: 0 auto; }
+    .faq-section details { margin-bottom: 12px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="header">
+    <h1>📝 Smart Form Filler</h1>
+    <p>
+        Automatically fill PDF forms using AI-powered field detection and data mapping.<br>
+        Perfect for contracts, applications, and any fillable PDF!
+    </p>
+    <p>
+        <strong>This tool is ideal for professionals, HR, students, and anyone who needs to quickly fill out PDF forms.</strong>
+    </p>
+</div>
+<div class="main-card">
+    {% if error %}
+    <div class="alert alert-error">
+        <strong>❌ Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success">
+        <strong>✅ Success:</strong> {{ success }}
+    </div>
+    {% endif %}
+
+    <!-- Upload Section -->
+    <div class="upload-section">
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+            <div class="upload-area" onclick="document.getElementById('form_file').click()">
+                <div class="upload-icon">📄</div>
+                <div class="upload-text">Click to upload or drag and drop</div>
+                <div class="upload-subtext">PDF forms only (Max 10MB)</div>
+                <input type="file" name="form_file" id="form_file" class="file-input" accept=".pdf">
+            </div>
+            <button type="submit" class="btn">🚀 Fill Form</button>
+        </form>
+        <div class="loading" id="loadingDiv" style="display:none;">
+            <div class="spinner"></div>
+            <p>Processing your form... Please wait</p>
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Section -->
+    {% if filled_form_url %}
+    <div class="download-section" style="margin-top: 24px;">
+        <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Filled Form</h3>
+        <p style="margin-bottom: 20px; color: #64748b;">Your filled PDF form is ready for download.</p>
+        <a href="{{ filled_form_url }}" class="btn btn-success">💾 Download PDF</a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Instructions Section -->
+<div class="instructions-section" itemscope itemtype="https://schema.org/HowTo">
+    <h2 itemprop="name">How to Use Smart Form Filler</h2>
+    <ol class="instructions-list" itemprop="step">
+        <li>Click <strong>Upload</strong> or drag and drop your PDF form (max 10MB).</li>
+        <li>Click <strong>Fill Form</strong> to let the AI detect and fill fields.</li>
+        <li>Wait for the tool to process and fill your form.</li>
+        <li>Download your filled PDF form.</li>
+    </ol>
+    <p style="margin-top: 16px; color: #64748b;">
+        Your files are processed securely and deleted automatically. No registration required.
+    </p>
+</div>
+
+<!-- Sample Video Section -->
+<div class="video-section">
+    <h2>Watch: Smart Form Filler Demo</h2>
+    <div class="video-wrapper">
+        <!-- Replace with your own hosted video or YouTube embed if needed -->
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/4KcAq4wQyqA" title="Smart Form Filler Demo" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <p style="margin-top: 12px; color: #64748b;">
+        See how easy it is to fill PDF forms automatically using AI-powered field detection.
+    </p>
+</div>
+
+<!-- FAQ Section for SEO and User Help -->
+<div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+        <summary>Is this PDF form filler free?</summary>
+        <div>Yes, this tool is completely free to use with no hidden charges.</div>
+    </details>
+    <details>
+        <summary>Are my PDF files safe?</summary>
+        <div>All files are processed securely and deleted automatically after processing. We do not store your data.</div>
+    </details>
+    <details>
+        <summary>What file formats are supported?</summary>
+        <div>You can upload fillable PDF forms only.</div>
+    </details>
+    <details>
+        <summary>Can I use this for handwritten forms?</summary>
+        <div>This tool is designed for digital PDF forms. For handwritten forms, use OCR tools first to digitize them.</div>
+    </details>
+    <details>
+        <summary>Do I need to register?</summary>
+        <div>No registration is required. Just upload your PDF form and get started!</div>
+    </details>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    // File upload drag-and-drop and progress bar (matching other tools)
+    const uploadArea = document.querySelector('.upload-area');
+    const fileInput = document.getElementById('form_file');
+    const uploadForm = document.getElementById('uploadForm');
+    const loadingDiv = document.getElementById('loadingDiv');
+
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0 && files[0].type === 'application/pdf') {
+            fileInput.files = files;
+            updateFileName(files[0].name);
+        }
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            updateFileName(e.target.files[0].name);
+        }
+    });
+    function updateFileName(fileName) {
+        const uploadText = document.querySelector('.upload-text');
+        uploadText.innerHTML = `<strong>📄 ${fileName}</strong>`;
+        uploadText.style.color = '#667eea';
+    }
+    uploadForm.addEventListener('submit', (e) => {
+        const file = fileInput.files[0];
+        if (!file) {
+            e.preventDefault();
+            alert('Please select a PDF form first!');
+            return;
+        }
+        if (file.type !== 'application/pdf') {
+            e.preventDefault();
+            alert('Please select a valid PDF form!');
+            return;
+        }
+        loadingDiv.style.display = 'block';
+        document.querySelector('.upload-section form').style.display = 'none';
+        let progress = 0;
+        const progressBar = document.getElementById('progressBar');
+        const interval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress > 90) progress = 90;
+            progressBar.style.width = progress + '%';
+        }, 200);
+        setTimeout(() => {
+            clearInterval(interval);
+            progressBar.style.width = '100%';
+        }, 10000);
+    });
+</script>
+{% endblock %}

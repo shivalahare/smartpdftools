@@ -1,0 +1,186 @@
+<!-- filepath: templates/smart_tools/document_scanner.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Smart Document Scanner - AI Edge Detection & Enhancement{% endblock %}
+{% block meta_description %}Scan physical documents using AI-powered edge detection and image enhancement. Fast, secure, and free!{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/smart_tools.css' %}">
+<style>
+    .text-preview { background: #f8fafc; border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+    .page-label { color: #64748b; font-size: 0.95rem; margin-bottom: 8px; font-weight: 600; }
+    .extracted-text { white-space: pre-wrap; color: #374151; font-size: 1rem; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="header">
+    <h1>📄 Smart Document Scanner</h1>
+    <p>
+        Scan physical documents using AI-powered edge detection and image enhancement.<br>
+        Perfect for receipts, contracts, notes, and any paper document!
+    </p>
+    <p>
+        <strong>This tool is ideal for students, professionals, and anyone who needs high-quality digital scans of paper documents.</strong>
+    </p>
+</div>
+<div class="main-card">
+    {% if error %}
+    <div class="alert alert-error">
+        <strong>❌ Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success">
+        <strong>✅ Success:</strong> {{ success }}
+    </div>
+    {% endif %}
+
+    <!-- Upload Section -->
+    <div class="upload-section">
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+            <div class="upload-area" onclick="document.getElementById('scan_file').click()">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">Click to upload or drag and drop</div>
+                <div class="upload-subtext">Image files (JPG, PNG, PDF, Max 10MB)</div>
+                <input type="file" name="scan_file" id="scan_file" class="file-input" accept=".pdf,.png,.jpg,.jpeg">
+            </div>
+            <button type="submit" class="btn">🚀 Scan Document</button>
+        </form>
+        <div class="loading" id="loadingDiv" style="display:none;">
+            <div class="spinner"></div>
+            <p>Processing your document... Please wait</p>
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Section -->
+    {% if scanned_file_url %}
+    <div class="download-section" style="margin-top: 24px;">
+        <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Scanned Document</h3>
+        <p style="margin-bottom: 20px; color: #64748b;">Your enhanced scan is ready for download.</p>
+        <a href="{{ scanned_file_url }}" class="btn btn-success">💾 Download</a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Instructions Section -->
+<div class="instructions-section" itemscope itemtype="https://schema.org/HowTo">
+    <h2 itemprop="name">How to Scan Documents Online</h2>
+    <ol class="instructions-list" itemprop="step">
+        <li>Click <strong>Upload</strong> or drag and drop your image or PDF (max 10MB).</li>
+        <li>Click <strong>Scan Document</strong> to start AI-powered scanning.</li>
+        <li>Wait for the tool to process and enhance your scan.</li>
+        <li>Download your high-quality scanned document.</li>
+    </ol>
+    <p style="margin-top: 16px; color: #64748b;">
+        Your files are processed securely and deleted automatically. No registration required.
+    </p>
+</div>
+
+<!-- Sample Video Section -->
+<div class="video-section">
+    <h2>Watch: Smart Document Scanner Demo</h2>
+    <div class="video-wrapper">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/4KcAq4wQyqA" title="Smart Document Scanner Demo" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <p style="margin-top: 12px; color: #64748b;">
+        See how easy it is to scan and enhance your documents using AI.
+    </p>
+</div>
+
+<!-- FAQ Section for SEO and User Help -->
+<div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+        <summary>Is this document scanner free?</summary>
+        <div>Yes, this tool is completely free to use with no hidden charges.</div>
+    </details>
+    <details>
+        <summary>Are my files safe?</summary>
+        <div>All files are processed securely and deleted automatically after scanning. We do not store your data.</div>
+    </details>
+    <details>
+        <summary>What file formats are supported?</summary>
+        <div>You can upload PDF, PNG, JPG, and JPEG files.</div>
+    </details>
+    <details>
+        <summary>Does it work with multi-page PDFs?</summary>
+        <div>Yes, multi-page PDFs are supported. Each page will be scanned and enhanced.</div>
+    </details>
+    <details>
+        <summary>Do I need to register?</summary>
+        <div>No registration is required. Just upload and scan!</div>
+    </details>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    // File upload drag-and-drop and progress bar (matching other tools)
+    const uploadArea = document.querySelector('.upload-area');
+    const fileInput = document.getElementById('scan_file');
+    const uploadForm = document.getElementById('uploadForm');
+    const loadingDiv = document.getElementById('loadingDiv');
+
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0 && (
+            files[0].type === 'application/pdf' ||
+            files[0].type.startsWith('image/')
+        )) {
+            fileInput.files = files;
+            updateFileName(files[0].name);
+        }
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            updateFileName(e.target.files[0].name);
+        }
+    });
+    function updateFileName(fileName) {
+        const uploadText = document.querySelector('.upload-text');
+        uploadText.innerHTML = `<strong>📷 ${fileName}</strong>`;
+        uploadText.style.color = '#667eea';
+    }
+    uploadForm.addEventListener('submit', (e) => {
+        const file = fileInput.files[0];
+        if (!file) {
+            e.preventDefault();
+            alert('Please select an image or PDF file first!');
+            return;
+        }
+        if (!(file.type === 'application/pdf' || file.type.startsWith('image/'))) {
+            e.preventDefault();
+            alert('Please select a valid image or PDF file!');
+            return;
+        }
+        loadingDiv.style.display = 'block';
+        document.querySelector('.upload-section form').style.display = 'none';
+        let progress = 0;
+        const progressBar = document.getElementById('progressBar');
+        const interval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress > 90) progress = 90;
+            progressBar.style.width = progress + '%';
+        }, 200);
+        setTimeout(() => {
+            clearInterval(interval);
+            progressBar.style.width = '100%';
+            setTimeout(() => {
+                loadingDiv.style.display = 'none';
+                document.querySelector('.download-section').style.display = 'block';
+            }, 500);
+        }, 3000);
+    });
+</script>
+{% endblock %}

@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'pdf_converter',
     'pdf_editor',
     'pdf_recognition',
+    'smart_tools',
 ]
 
 MIDDLEWARE = [

@@ -12,6 +12,7 @@ urlpatterns = [
     path('editor/', include('pdf_editor.urls')),
     path('compressor/', include('pdf_compressor.urls')),
     path('recognition/', include('pdf_recognition.urls')),
+    path('smart_tools/', include('smart_tools.urls')),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

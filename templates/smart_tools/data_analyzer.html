@@ -1,0 +1,183 @@
+<!-- filepath: templates/smart_tools/data_analyzer.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Document Data Analyzer - AI Insights & Charts{% endblock %}
+{% block meta_description %}Analyze extracted data with AI-powered insights, charts, and statistical summaries. Fast, secure, and free!{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/smart_tools.css' %}">
+<style>
+    .text-preview { background: #f8fafc; border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+    .page-label { color: #64748b; font-size: 0.95rem; margin-bottom: 8px; font-weight: 600; }
+    .extracted-text { white-space: pre-wrap; color: #374151; font-size: 1rem; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="header">
+    <h1>📊 Document Data Analyzer</h1>
+    <p>Analyze extracted data with AI-powered insights, charts, and statistical summaries.</p>
+</div>
+<div class="main-card">
+    {% if error %}
+    <div class="alert alert-error">
+        <strong>❌ Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success">
+        <strong>✅ Success:</strong> {{ success }}
+    </div>
+    {% endif %}
+    <div class="upload-section">
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+            <div class="upload-area" onclick="document.getElementById('data_file').click()">
+                <div class="upload-icon">📑</div>
+                <div class="upload-text">Click to upload or drag and drop</div>
+                <div class="upload-subtext">CSV, XLSX, or TXT files (Max 10MB)</div>
+                <input type="file" name="data_file" id="data_file" class="file-input" accept=".csv,.xlsx,.txt">
+            </div>
+            <button type="submit" class="btn">🚀 Analyze Data</button>
+        </form>
+        <div class="loading" id="loadingDiv" style="display:none;">
+            <div class="spinner"></div>
+            <p>Analyzing your data... Please wait</p>
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Section -->
+    {% if analysis_report_url %}
+    <div class="download-section" style="margin-top: 24px;">
+        <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Analysis Report</h3>
+        <p style="margin-bottom: 20px; color: #64748b;">Your AI-powered analysis report is ready for download.</p>
+        <a href="{{ analysis_report_url }}" class="btn btn-success">💾 Download Report</a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Instructions Section -->
+<div class="instructions-section" itemscope itemtype="https://schema.org/HowTo">
+    <h2 itemprop="name">How to Analyze Document Data Online</h2>
+    <ol class="instructions-list" itemprop="step">
+        <li>Click <strong>Upload</strong> or drag and drop your CSV, XLSX, or TXT file (max 10MB).</li>
+        <li>Click <strong>Analyze Data</strong> to start the AI-powered analysis.</li>
+        <li>Wait for the tool to process and analyze your data.</li>
+        <li>Download your analysis report and view insights, charts, and summaries.</li>
+    </ol>
+    <p style="margin-top: 16px; color: #64748b;">
+        Your files are processed securely and deleted automatically. No registration required.
+    </p>
+</div>
+
+<!-- Sample Video Section -->
+<div class="video-section">
+    <h2>Watch: Document Data Analyzer Demo</h2>
+    <div class="video-wrapper">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/4KcAq4wQyqA" title="Document Data Analyzer Demo" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <p style="margin-top: 12px; color: #64748b;">
+        See how easy it is to analyze your document data and get instant insights.
+    </p>
+</div>
+
+<!-- FAQ Section for SEO and User Help -->
+<div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+        <summary>Is this data analyzer free?</summary>
+        <div>Yes, this tool is completely free to use with no hidden charges.</div>
+    </details>
+    <details>
+        <summary>Are my files safe?</summary>
+        <div>All files are processed securely and deleted automatically after analysis. We do not store your data.</div>
+    </details>
+    <details>
+        <summary>What file formats are supported?</summary>
+        <div>You can upload CSV, XLSX, or TXT files.</div>
+    </details>
+    <details>
+        <summary>What kind of analysis do I get?</summary>
+        <div>You get AI-powered insights, charts, and statistical summaries based on your data.</div>
+    </details>
+    <details>
+        <summary>Do I need to register?</summary>
+        <div>No registration is required. Just upload and analyze!</div>
+    </details>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    // File upload drag-and-drop and progress bar (matching other tools)
+    const uploadArea = document.querySelector('.upload-area');
+    const fileInput = document.getElementById('data_file');
+    const uploadForm = document.getElementById('uploadForm');
+    const loadingDiv = document.getElementById('loadingDiv');
+
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0 && (
+            files[0].type === 'text/csv' ||
+            files[0].type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
+            files[0].type === 'text/plain'
+        )) {
+            fileInput.files = files;
+            updateFileName(files[0].name);
+        }
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            updateFileName(e.target.files[0].name);
+        }
+    });
+    function updateFileName(fileName) {
+        const uploadText = document.querySelector('.upload-text');
+        uploadText.innerHTML = `<strong>📑 ${fileName}</strong>`;
+        uploadText.style.color = '#667eea';
+    }
+    uploadForm.addEventListener('submit', (e) => {
+        const file = fileInput.files[0];
+        if (!file) {
+            e.preventDefault();
+            alert('Please select a CSV, XLSX, or TXT file first!');
+            return;
+        }
+        if (!(
+            file.type === 'text/csv' ||
+            file.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
+            file.type === 'text/plain'
+        )) {
+            e.preventDefault();
+            alert('Please select a valid CSV, XLSX, or TXT file!');
+            return;
+        }
+        loadingDiv.style.display = 'block';
+        document.querySelector('.upload-section form').style.display = 'none';
+        let progress = 0;
+        const progressBar = document.getElementById('progressBar');
+        const interval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress > 90) progress = 90;
+            progressBar.style.width = progress + '%';
+        }, 200);
+        setTimeout(() => {
+            clearInterval(interval);
+            progressBar.style.width = '100%';
+            setTimeout(() => {
+                loadingDiv.style.display = 'none';
+                document.querySelector('.download-section').style.display = 'block';
+            }, 500);
+        }, 3000);
+    });
+</script>
+{% endblock %}
