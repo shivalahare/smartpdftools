@@ -132,3 +132,5 @@ MIDDLEWARE += [
 
 CSP_DEFAULT_SRC = ("'self'",)
 CSP_FRAME_ANCESTORS = ("'self'", "https://www.google.com")
+
+DATA_UPLOAD_MAX_MEMORY_SIZE = 104857600  # 100 MB
