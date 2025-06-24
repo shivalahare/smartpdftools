@@ -17,6 +17,7 @@ class StaticViewSitemap(Sitemap):
             "text_extractor",  # Tool routes
             "pdf_merger",      # Tool routes
             "pdf_splitter",    # Tool routes
+            "pdf_compressor"   # Tool routes
         ]
 
     def location(self, item):

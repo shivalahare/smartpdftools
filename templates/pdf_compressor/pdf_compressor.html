@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}PDF Compressor - Compress PDF Files Online{% endblock %}
+{% block og_title %}PDF Compressor - Compress PDF Files Online{% endblock %}
+{% block meta_description %}
+    Compress PDF files online for free. Reduce PDF file size without losing quality. Fast, secure, and easy-to-use PDF compressor.
+{% endblock %}
+{% block og_description %}
+    Compress PDF files online for free. Reduce PDF file size without losing quality. Fast, secure, and easy-to-use PDF compressor.
+{% endblock %}
+{% block meta_keywords %}
+   "PDF compressor, compress PDF, reduce PDF size, online PDF compressor, free PDF compression"
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pdf_compressor.css' %}">
+{% endblock %}
+{% block content %}
+    <div class="header">
+        <h1>🗜️ PDF Compressor</h1>
+        <p>
+            Reduce your PDF file size quickly and easily. Our online PDF compressor helps you shrink large PDF files for faster sharing and storage, while maintaining quality.
+        </p>
+        <p>
+            <strong>This tool is ideal for students, professionals, and anyone who needs to email or upload PDFs without size limits.</strong>
+        </p>
+    </div>
+
+    <div class="main-card">
+        <!-- Error/Success Messages -->
+        {% if error %}
+        <div class="alert alert-error">
+            <strong>❌ Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        {% if success %}
+        <div class="alert alert-success">
+            <strong>✅ Success:</strong> {{ success }}
+        </div>
+        {% endif %}
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                {% csrf_token %}
+                <div class="upload-area" onclick="document.getElementById('pdf_file').click()">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">Click to upload or drag and drop</div>
+                    <div class="upload-subtext">PDF files only (Max 20MB)</div>
+                    <input type="file" name="pdf_file" id="pdf_file" class="file-input" accept=".pdf">
+                </div>
+                <div class="compression-slider-section" style="margin: 20px 0;">
+                    <label for="compression_level"><strong>Compression Level:</strong>
+                        <span id="compressionValue">{{ compression_level|default:60 }}</span>%
+                    </label>
+                    <input type="range" min="10" max="90" value="{{ compression_level|default:60 }}" step="1"
+                        name="compression_level" id="compression_level"
+                        oninput="document.getElementById('compressionValue').innerText = this.value;">
+                    <div class="slider-labels" style="display: flex; justify-content: space-between; font-size: 0.9em;">
+                        <span>High Quality</span>
+                        <span>Smallest Size</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn">🚀 Compress PDF</button>
+            </form>
+
+            <!-- Loading Animation -->
+            <div class="loading" id="loadingDiv">
+                <div class="spinner"></div>
+                <p>Compressing your PDF... Please wait</p>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        {% if success %}
+        <div class="results-section fade-in">
+            <div style="margin-bottom:10px;">
+                <strong>Compression Level:</strong> {{ compression_level }}%
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">{{ original_size|filesizeformat }}</div>
+                    <div class="stat-label">Original Size</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ compressed_size|filesizeformat }}</div>
+                    <div class="stat-label">Compressed Size</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">-{{ reduction }}%</div>
+                    <div class="stat-label">Reduction</div>
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h3 style="margin-bottom: 15px; color: #475569;">📥 Download Your Compressed PDF</h3>
+                <a href="{{ download_url }}" class="btn btn-success">💾 Download PDF</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- SEO Optimized Instructions Section -->
+    <div class="instructions-section" itemscope itemtype="https://schema.org/HowTo">
+        <h2 itemprop="name">How to Compress a PDF Online</h2>
+        <ol class="instructions-list" itemprop="step">
+            <li>Click <strong>Upload</strong> or drag and drop your PDF file (max 20MB).</li>
+            <li>Use the <strong>Compression Level</strong> slider to choose your desired balance between quality and file size.</li>
+            <li>Click <strong>Compress PDF</strong> to start the compression process.</li>
+            <li>Wait for the tool to compress your PDF.</li>
+            <li>Download your compressed PDF file.</li>
+        </ol>
+        <p style="margin-top: 16px; color: #64748b;">
+            No registration required. Your files are processed securely and deleted automatically.
+        </p>
+    </div>
+
+    <!-- FAQ Section for SEO and User Help -->
+    <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <details>
+            <summary>Is this PDF compressor free?</summary>
+            <div>Yes, this tool is completely free to use with no hidden charges.</div>
+        </details>
+        <details>
+            <summary>Are my PDF files safe?</summary>
+            <div>All files are processed securely and deleted automatically after compression. We do not store your data.</div>
+        </details>
+        <details>
+            <summary>Will the quality of my PDF be affected?</summary>
+            <div>Our compressor is designed to reduce file size while preserving as much quality as possible. Use the slider to control the balance.</div>
+        </details>
+        <details>
+            <summary>What is the maximum file size?</summary>
+            <div>You can upload PDF files up to 20MB in size.</div>
+        </details>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        // File upload functionality
+        const uploadArea = document.querySelector('.upload-area');
+        const fileInput = document.getElementById('pdf_file');
+        const uploadForm = document.getElementById('uploadForm');
+        const loadingDiv = document.getElementById('loadingDiv');
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type === 'application/pdf') {
+                fileInput.files = files;
+                updateFileName(files[0].name);
+            }
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                updateFileName(e.target.files[0].name);
+            }
+        });
+
+        function updateFileName(fileName) {
+            const uploadText = document.querySelector('.upload-text');
+            uploadText.innerHTML = `<strong>📄 ${fileName}</strong>`;
+            uploadText.style.color = '#667eea';
+        }
+
+        // Form submission with loading animation
+        uploadForm.addEventListener('submit', (e) => {
+            const file = fileInput.files[0];
+            if (!file) {
+                e.preventDefault();
+                alert('Please select a PDF file first!');
+                return;
+            }
+
+            if (file.type !== 'application/pdf') {
+                e.preventDefault();
+                alert('Please select a valid PDF file!');
+                return;
+            }
+
+            // Show loading animation
+            loadingDiv.style.display = 'block';
+            document.querySelector('.upload-section form').style.display = 'none';
+            
+            // Simulate progress
+            let progress = 0;
+            const progressBar = document.getElementById('progressBar');
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 90) progress = 90;
+                progressBar.style.width = progress + '%';
+            }, 200);
+
+            // Clear interval after 10 seconds (fallback)
+            setTimeout(() => {
+                clearInterval(interval);
+                progressBar.style.width = '100%';
+            }, 10000);
+        });
+    </script>
+{% endblock %}
+
+
+
+
+

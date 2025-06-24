@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.sitemaps',
     'landing',
+    'pdf_compressor',
     'pdf_extractor',
     'pdf_converter',
     'pdf_editor',

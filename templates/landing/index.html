@@ -137,25 +137,10 @@
                 </ul>
                 <a href="{% url 'pdf_splitter' %}" class="tool-button">Split PDFs Now</a>
             </div>
-
-            <!-- Document Scanner -->
-            <div class="tool-card animate-on-scroll">
-                <span class="status-badge status-coming">Coming Soon</span>
-                <span class="tool-icon">📷</span>
-                <h3 class="tool-title">Smart Document Scanner</h3>
-                <p class="tool-description">Scan physical documents using AI-powered edge detection and image enhancement.</p>
-                <ul class="tool-features">
-                    <li>Auto edge detection</li>
-                    <li>Image enhancement</li>
-                    <li>Multi-page scanning</li>
-                    <li>OCR integration</li>
-                </ul>
-                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
-            </div>
-
+      
             <!-- PDF Compressor -->
             <div class="tool-card animate-on-scroll">
-                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="status-badge status-active">Live</span>
                 <span class="tool-icon">🗜️</span>
                 <h3 class="tool-title">PDF Compressor</h3>
                 <p class="tool-description">Reduce PDF file sizes without compromising quality using advanced compression algorithms.</p>
@@ -165,7 +150,7 @@
                     <li>Quality preservation</li>
                     <li>Batch processing</li>
                 </ul>
-                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+                <a href="{% url 'pdf_compressor' %}" class="tool-button">Compress PDFs Now</a>
             </div>
 
             <!-- OCR Tool -->
@@ -179,6 +164,21 @@
                     <li>Handwriting recognition</li>
                     <li>Table detection</li>
                     <li>Text formatting</li>
+                </ul>
+                <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
+            </div>
+
+            <!-- Document Scanner -->
+            <div class="tool-card animate-on-scroll">
+                <span class="status-badge status-coming">Coming Soon</span>
+                <span class="tool-icon">📷</span>
+                <h3 class="tool-title">Smart Document Scanner</h3>
+                <p class="tool-description">Scan physical documents using AI-powered edge detection and image enhancement.</p>
+                <ul class="tool-features">
+                    <li>Auto edge detection</li>
+                    <li>Image enhancement</li>
+                    <li>Multi-page scanning</li>
+                    <li>OCR integration</li>
                 </ul>
                 <a href="#" class="tool-button" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</a>
             </div>
