@@ -12,9 +12,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-o+2ys)z^9e0mk7706-3*n6b$e-3-i+=*=t*zhcnzff1!=qyg1n'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
-ALLOWED_HOSTS = ['smartpdftools.site', 'www.smartpdftools.site', '15.206.164.60']
+ALLOWED_HOSTS = ['smartpdftools.site', 'www.smartpdftools.site', '15.206.164.60', '*']
 
 
 # Application definition
