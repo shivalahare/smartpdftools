@@ -2,7 +2,10 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}Document Data Analyzer - AI Insights & Charts{% endblock %}
+{% block og_title %}Document Data Analyzer - AI Insights & Charts{% endblock %}
 {% block meta_description %}Analyze extracted data with AI-powered insights, charts, and statistical summaries. Fast, secure, and free!{% endblock %}
+{% block og_description %}Analyze extracted data with AI-powered insights, charts, and statistical summaries. Fast, secure, and free!{% endblock %}
+{% block meta_keywords %}Document Data Analyzer, AI Insights, Data Visualization, Statistical Analysis, PDF Tools, Excel Tools, Online Data Analysis{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/smart_tools.css' %}">
 <style>
@@ -14,7 +17,8 @@
 {% block content %}
 <div class="header">
     <h1>📊 Document Data Analyzer</h1>
-    <p>Analyze extracted data with AI-powered insights, charts, and statistical summaries.</p>
+    <p>Effortlessly analyze data extracted from your documents using our advanced AI-powered data analyzer tool.<br>Generate insightful charts, statistical summaries, and actionable insights from PDF, CSV, XLSX, or TXT files.</p>
+        <p><strong>Fast, secure, and completely free – perfect for business, research, and personal productivity.</strong></p>
 </div>
 <div class="main-card">
     {% if error %}

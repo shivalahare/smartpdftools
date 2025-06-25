@@ -5,16 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Smart PDF Tools">
-    <meta name="description" content="{% block meta_description %}Convert Excel, Word, and PDF files online. Fast, secure, and free.{% endblock %}">
+    <meta name="description" content="{% block meta_description %}Fast, secure, and free AI-powered online tools to convert, merge, and extract Excel, Word, and PDF files.{% endblock %}">
     <meta name="keywords" content="{% block meta_keywords %}Excel to PDF, Convert Excel to PDF, PDF Converter, Online PDF Tools, PDF to Excel, PDF table extractor, PDF text extractor, FREE online PDF tools, document processing, AI-powered PDF tools, PDF tools, PDF editor, PDF converter, PDF OCR, PDF splitter, PDF merger{% endblock %}">
     <meta name="robots" content="index, follow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta property="og:title" content="{% block og_title %}{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Fast, secure, and free AI-powered online tools to convert, merge, and extract Excel, Word, and PDF files.{% endblock %}">
     <meta property="og:image" content="{% block og_image %}{% static 'images/preview.jpg' %}{% endblock %}">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
     <meta name="twitter:card" content="summary_large_image">
     <title>{% block title %}Home | Smart PDF Tools{% endblock %}</title>
+    <link rel="canonical" href="https://smartpdftools.site/">
     <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon" >
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     <link rel="stylesheet" href="{% static 'css/modals.css' %}">
@@ -127,11 +128,9 @@
                 <div class="footer-section links">
                     <h3 class="footer-heading">Quick Links</h3>
                     <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="#">Tools</a></li>
-                        <li><a href="#">Pricing</a></li>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Contact</a></li>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
                     </ul>
                 </div>
                 
@@ -139,10 +138,10 @@
                     <h3 class="footer-heading">Popular Tools</h3>
                     <ul class="footer-links">
                         <li><a href="{% url 'table_extractor' %}">PDF Table Extractor</a></li>
-                        <li><a href="#">PDF Text Extractor</a></li>
-                        <li><a href="#">PDF Merger</a></li>
-                        <li><a href="#">PDF Splitter</a></li>
-                        <li><a href="#">OCR Tool</a></li>
+                        <li><a href="{% url 'text_extractor' %}">PDF Text Extractor</a></li>
+                        <li><a href="{% url 'pdf_merger' %}">PDF Merger</a></li>
+                        <li><a href="{% url 'pdf_splitter' %}">PDF Splitter</a></li>
+                        <li><a href="{% url 'ocr_text_recognizer' %}">OCR Text Recognizer</a></li>
                     </ul>
                 </div>
                 
@@ -152,19 +151,21 @@
                     <ul class="footer-contact">
                         <li><strong>Email:</strong> <a href="mailto:info@smartpdftools.site">info@smartpdftools.site</a></li>
                     </ul>
-                    <form class="footer-form">
-                        <input type="email" placeholder="Subscribe to newsletter..." required>
+                    <form id="newsletter-form" class="footer-form" method="post" action="{% url 'subscribe_newsletter' %}">
+                        {% csrf_token %}
+                        <input type="email" name="email" placeholder="Subscribe to newsletter..." required>
                         <button type="submit">Subscribe</button>
                     </form>
+                    <div id="newsletter-message"></div>
                 </div>
             </div>
             
             <div class="footer-bottom">
                 <p>&copy; 2025 Smart PDF Tools. All rights reserved.</p>
                 <div class="footer-bottom-links">
-                    <a href="#" class="modal-trigger" data-modal="privacyModal">Privacy Policy</a>
-                    <a href="#" class="modal-trigger" data-modal="termsModal">Terms of Service</a>
-                    <a href="#" class="modal-trigger" data-modal="cookieModal">Cookie Policy</a>
+                    <a href="/privacy-policy" class="modal-trigger" data-modal="privacyModal">Privacy Policy</a>
+                    <a href="/terms-of-service" class="modal-trigger" data-modal="termsModal">Terms of Service</a>
+                    <a href="/cookie-policy" class="modal-trigger" data-modal="cookieModal">Cookie Policy</a>
                 </div>
             </div>
         </div>
@@ -262,4 +263,5 @@
     {% endblock %}
 </body>
 </html>
+
 

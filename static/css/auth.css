@@ -26,7 +26,7 @@
     background: #fff;
     border-radius: var(--card-radius);
     box-shadow: var(--shadow);
-    max-width: 400px;
+    max-width: 500px;
     width: 100%;
     overflow: hidden;
     margin: 0 16px;
