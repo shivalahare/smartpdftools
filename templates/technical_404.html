@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+{% block meta_description %}Page Not Found (404) - Smart PDF Tools: Your AI-powered suite for document processing. Convert, extract, and manage PDFs securely and for free.{% endblock %}
+{% block meta_keywords %}404, page not found, Smart PDF Tools, document processing, PDF tools, AI-powered tools, convert PDF, extract text, compress PDF, merge PDF, split PDF, OCR recognizer{% endblock %}
+{% block title %}Page Not Found (404) | Smart PDF Tools{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/404.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="not-found-container animate-on-scroll">
+    <div class="not-found-hero">
+        <span class="not-found-emoji">😕</span>
+        <h1 class="not-found-title">404 – Page Not Found</h1>
+        <p class="not-found-desc">
+            Oops! The page you’re looking for doesn’t exist or has been moved.<br>
+            But don’t worry, Smart PDF Tools is here to help you transform, extract, and manage your documents with ease.
+        </p>
+        <a href="{% url 'index' %}" class="not-found-btn">Go to Homepage</a>
+    </div>
+    <div class="not-found-info">
+        <h2>What is Smart PDF Tools?</h2>
+        <p>
+            Smart PDF Tools is your all-in-one, AI-powered suite for document processing. Convert, extract, edit, and analyze PDFs securely and for free—no installation required.
+        </p>
+        <ul class="not-found-features">
+            <li>📊 <a href="{% url 'table_extractor' %}">PDF Table Extractor</a></li>
+            <li>📝 <a href="{% url 'text_extractor' %}">PDF Text Extractor</a></li>
+            <li>🖼️ <a href="{% url 'pdf_to_image' %}">PDF to Image Converter</a></li>
+            <li>🗜️ <a href="{% url 'pdf_compressor' %}">PDF Compressor</a></li>
+            <li>🔄 <a href="{% url 'pdf_merger' %}">PDF Merger</a> &amp; <a href="{% url 'pdf_splitter' %}">Splitter</a></li>
+            <li>🔍 <a href="{% url 'ocr_text_recognizer' %}">OCR Text Recognizer</a></li>
+        </ul>
+        <p class="not-found-help">
+            Need help? <a href="{% url 'contact' %}">Contact us</a> or <a href="{% url 'about' %}">learn more about our mission</a>.
+        </p>
+    </div>
+</div>
+{% endblock %}

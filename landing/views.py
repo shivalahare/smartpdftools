@@ -20,6 +20,13 @@ def robots_txt(request):
     content = "\n".join(lines)
     return HttpResponse(content, content_type="text/plain")
 
+# Custom 404 handler
+def custom_404(request, exception):
+    return render(request, 'technical_404.html', status=404)
+
+# Custom 500 handler
+def custom_500(request):
+    return render(request, 'technical_500.html', status=500)
 
 def index(request):
     return render(request, 'landing/index.html')
