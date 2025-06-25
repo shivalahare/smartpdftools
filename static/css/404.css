@@ -1,0 +1,122 @@
+.not-found-container {
+    max-width: 700px;
+    margin: 60px auto 40px auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.08);
+    padding: 50px 30px 40px 30px;
+    text-align: center;
+    animation: fadeIn 0.7s;
+}
+
+.not-found-hero {
+    margin-bottom: 40px;
+}
+
+.not-found-emoji {
+    font-size: 4.5rem;
+    display: block;
+    margin-bottom: 18px;
+}
+
+.not-found-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 12px;
+}
+
+.not-found-desc {
+    color: #64748b;
+    font-size: 1.15rem;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.not-found-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(102,126,234,0.10);
+    display: inline-block;
+    margin-top: 10px;
+}
+.not-found-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(102,126,234,0.18);
+}
+
+.not-found-info {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.not-found-info h2 {
+    color: #334155;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.not-found-info p {
+    color: #475569;
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+}
+
+.not-found-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px 0;
+}
+.not-found-features li {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+.not-found-features a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.not-found-features a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+.not-found-help {
+    color: #64748b;
+    margin-top: 18px;
+    font-size: 1rem;
+}
+.not-found-help a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+.not-found-help a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .not-found-container {
+        padding: 25px 8px 20px 8px;
+    }
+    .not-found-title {
+        font-size: 1.5rem;
+    }
+    .not-found-emoji {
+        font-size: 2.5rem;
+    }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
