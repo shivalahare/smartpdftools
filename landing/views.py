@@ -11,6 +11,7 @@ def robots_txt(request):
     lines = [
         "User-agent: *",
         "Disallow: /admin/",
+        "Disallow: /supersecure/",
         "Disallow: /static/",
         "Disallow: /media/",
         "Allow: /",
@@ -29,14 +30,6 @@ def about(request):
 def contact(request):
     return render(request, 'landing/contact.html')
 
-def privacy_policy(request):
-    return render(request, "legal/privacy_policy.html")
-
-def terms_of_service(request):
-    return render(request, "legal/terms_of_service.html")
-
-def cookie_policy(request):
-    return render(request, "legal/cookie_policy.html")
 
 def subscribe_newsletter(request):
     if request.method == 'POST':

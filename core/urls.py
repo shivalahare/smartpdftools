@@ -4,7 +4,7 @@ from django.conf.urls.static import static
 from django.urls import path , include
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('supersecure/', admin.site.urls),
     path('', include('landing.urls')),
     path('accounts/', include('accounts.urls')),
     path('extractor/', include('pdf_extractor.urls')),
