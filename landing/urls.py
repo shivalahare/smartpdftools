@@ -17,6 +17,6 @@ urlpatterns = [
     path("cookie-policy", TemplateView.as_view(template_name="landing/index.html"), name="cookie_policy"),
     path('ads.txt', views.ads_txt_view, name='ads_txt'),
     path("robots.txt", views.robots_txt, name="robots_txt"),
-    path("sitemap.xml", sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
+    path("sitemap.xml", sitemap, {'sitemaps': sitemaps}, name='sitemap'),
     path('subscribe/', views.subscribe_newsletter, name='subscribe_newsletter'),
 ]
