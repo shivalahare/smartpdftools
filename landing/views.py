@@ -15,7 +15,7 @@ def robots_txt(request):
         "Disallow: /static/",
         "Disallow: /media/",
         "Allow: /",
-        "Sitemap: https://smartpdftools.site/sitemap.xml",
+        "Sitemap: https://smartpdftools.org/sitemap.xml",
     ]
     content = "\n".join(lines)
     return HttpResponse(content, content_type="text/plain")
