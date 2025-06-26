@@ -12,8 +12,8 @@ def robots_txt(request):
         "User-agent: *",
         "Disallow: /admin/",
         "Disallow: /supersecure/",
-        "Disallow: /static/",
         "Disallow: /media/",
+        "Allow: /static/",
         "Allow: /",
         "Sitemap: https://smartpdftools.org/sitemap.xml",
     ]
