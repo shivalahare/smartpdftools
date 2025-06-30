@@ -14,7 +14,6 @@ class StaticViewSitemap(Sitemap):
             "table_extractor", "text_extractor",
             "pdf_merger", "pdf_splitter", "pdf_compressor",
             "document_scanner", "form_filler", "data_analyzer",
-            "ads_txt", "robots_txt",
         ]
 
     def location(self, item):
