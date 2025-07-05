@@ -14,7 +14,7 @@ SECRET_KEY = 'django-insecure-o+2ys)z^9e0mk7706-3*n6b$e-3-i+=*=t*zhcnzff1!=qyg1n
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['smartpdftools.org','www.smartpdftools.org','smartpdftools.site', 'www.smartpdftools.site']
+ALLOWED_HOSTS = ['smartpdftools.org','www.smartpdftools.org','smartpdftools.site', 'www.smartpdftools.site','59.184.247.129']
 
 
 # Application definition
