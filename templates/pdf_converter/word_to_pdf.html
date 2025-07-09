@@ -62,7 +62,7 @@
 {% endblock %}
 {% block content %}
     <div class="header">
-        <h1><span aria-hidden="true">📝</span> Free Word to PDF Converter Online</h1>
+        <h1><span aria-hidden="true">📄</span> Free Word to PDF Converter Online</h1>
         <p>
            Upload your file and get a high-quality PDF instantly.<br>Convert Word documents (.doc, .docx) to PDF while preserving all formatting, images, and layouts.
         </p>
@@ -139,6 +139,57 @@
         <p style="margin-top: 12px; color: #64748b;">
             This video shows how to use our Word to PDF converter tool effectively. Follow along for a quick tutorial.
         </p>
+    </div>
+
+        <!-- Related Tools Section -->
+    <div class="related-tools-section">
+        <h2>🧰 Related Free PDF Tools</h2>
+        <div class="related-tools-grid">
+            <a href="{% url 'table_extractor' %}" class="tool-box">
+                <span class="tool-icon">📑</span>
+                <span class="tool-title">Extract Tables from PDF</span>
+            </a>
+            <a href="{% url 'text_extractor' %}" class="tool-box">
+                <span class="tool-icon">📝</span>
+                <span class="tool-title">Extract Text from PDF</span>
+            </a>
+            <a href="{% url 'ocr_text_recognizer' %}" class="tool-box">
+                <span class="tool-icon">🔍</span>
+                <span class="tool-title">OCR Text Extraction</span>
+            </a>
+            <a href="{% url 'excel_to_pdf' %}" class="tool-box">
+                <span class="tool-icon">📊</span>
+                <span class="tool-title">Excel to PDF Converter</span>
+            </a>
+            <a href="{% url 'pdf_to_image' %}" class="tool-box">
+                <span class="tool-icon">🖼️</span>
+                <span class="tool-title">PDF to Image Converter</span>
+            </a>
+            <a href="{% url 'pdf_compressor' %}" class="tool-box">
+                <span class="tool-icon">🗜️</span>
+                <span class="tool-title">PDF Compressor</span>
+            </a>
+            <a href="{% url 'pdf_merger' %}" class="tool-box">
+                <span class="tool-icon">➕</span>
+                <span class="tool-title">Merge Multiple PDFs</span>
+            </a>
+            <a href="{% url 'pdf_splitter' %}" class="tool-box">
+                <span class="tool-icon">✂️</span>
+                <span class="tool-title">Split PDF Pages</span>
+            </a>
+            <a href="{% url 'form_filler' %}" class="tool-box">
+                <span class="tool-icon">✍️</span>
+                <span class="tool-title">Smart PDF Forms Filler</span>
+            </a>
+            <a href="{% url 'document_scanner' %}" class="tool-box">
+                <span class="tool-icon">🖨️</span>
+                <span class="tool-title">Smart Document Scanner</span>
+            </a>
+            <a href="{% url 'data_analyzer' %}" class="tool-box">
+                <span class="tool-icon">📈</span>
+                <span class="tool-title">Smart Data Analyzer</span>
+            </a>
+        </div>
     </div>
 
     <div class="faq-section">
