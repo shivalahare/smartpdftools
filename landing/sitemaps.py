@@ -9,11 +9,11 @@ class StaticViewSitemap(Sitemap):
         return [
             "index", "about", "contact",
             "privacy_policy", "terms_of_service", "cookie_policy",
-            "subscribe_newsletter", "login", "register",
+            "login", "register",
             "excel_to_pdf", "word_to_pdf", "pdf_to_image",
             "table_extractor", "text_extractor",
             "pdf_merger", "pdf_splitter", "pdf_compressor",
-            "document_scanner", "form_filler", "data_analyzer",
+            "ocr_text_recognizer", "document_scanner", "form_filler", "data_analyzer",
         ]
 
     def location(self, item):
@@ -25,9 +25,9 @@ class StaticViewSitemap(Sitemap):
     def priority(self, item):
         # High-priority tools
         high_priority_items = [
-            "index", "form_filler", "excel_to_pdf", "pdf_merger", "data_analyzer"
+            "index", "table_extractor", "ocr_text_recognizer", "pdf_merger", "pdf_splitter",
         ]
-        return 0.9 if item in high_priority_items else 0.5
+        return 0.9 if item in high_priority_items else 0.8
 
     def changefreq(self, item):
         # Homepage and key tools updated more often
