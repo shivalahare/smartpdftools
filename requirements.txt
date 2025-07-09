@@ -13,3 +13,4 @@ xlrd
 pypdf
 PyPDF2
 pytesseract
+whitenoise
