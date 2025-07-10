@@ -948,3 +948,113 @@ body {
     font-size: 1rem;
     font-weight: 600;
 }
+
+
+/* AdSense Placeholders */
+.ad-container {
+    margin: 30px auto;
+    max-width: 1400px;
+    padding: 0 20px;
+}
+
+.ad-placeholder {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90px;
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.ad-label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.3);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.ad-content {
+    padding: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Ad Size Containers */
+.ad-size-728x90,
+.ad-size-300x250,
+.ad-size-336x280,
+.ad-size-320x100 {
+    background: rgba(255, 255, 255, 0.05);
+    margin: 0 auto;
+}
+
+.ad-size-728x90 {
+    width: 728px;
+    height: 90px;
+}
+
+.ad-size-300x250 {
+    width: 300px;
+    height: 250px;
+}
+
+.ad-size-336x280 {
+    width: 336px;
+    height: 280px;
+}
+
+.ad-size-320x100 {
+    width: 320px;
+    height: 100px;
+}
+
+/* Responsive Ad Adjustments */
+@media (max-width: 768px) {
+    .ad-size-728x90 {
+        width: 468px;
+        height: 60px;
+    }
+    
+    .ad-size-300x250 {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+@media (max-width: 500px) {
+    .ad-size-728x90 {
+        width: 320px;
+        height: 50px;
+    }
+    
+    .ad-size-300x250 {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+/* Specific Ad Placeholder Types */
+.ad-placeholder.leaderboard {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.ad-placeholder.medium-rectangle {
+    background: rgba(255, 255, 255, 0.05);
+    min-height: 250px;
+}
+
+/* For dark mode compatibility */
+@media (prefers-color-scheme: dark) {
+    .ad-placeholder {
+        background-color: rgba(0, 0, 0, 0.2);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+}
