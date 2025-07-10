@@ -13,6 +13,14 @@
     <meta property="og:description" content="{% block og_description %}Fast, secure, and free AI-powered online tools to convert, merge, and extract Excel, Word, and PDF files.{% endblock %}">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' https:;
+    script-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net 'unsafe-inline' 'unsafe-eval';
+    frame-src 'self' https://*.google.com https://*.doubleclick.net https://*.googlesyndication.com https://ep2.adtrafficquality.google;
+    fenced-frame-src 'self' https://*.google.com https://*.doubleclick.net;
+    connect-src 'self' https://*.google.com https://*.doubleclick.net;
+    img-src 'self' https: data:;
+    ">
     <title>{% block title %}Smart PDF Tools – Free AI PDF Converter, Merger, Splitter & OCR{% endblock %}</title>
     <link rel="canonical" href="https://smartpdftools.org{{ request.get_full_path }}">
     <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon" >
