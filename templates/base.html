@@ -271,6 +271,27 @@
     </div>
     <script src="{% static 'js/scripts.js' %}"></script>
     <script src="{% static 'js/auth_modals.js' %}"></script>
+    <script>
+        // Ad loading management
+        document.addEventListener('DOMContentLoaded', function() {
+            const adPlaceholders = document.querySelectorAll('.ad-placeholder');
+            
+            adPlaceholders.forEach(placeholder => {
+                // Add loading class initially
+                placeholder.classList.add('loading');
+                
+                // Check when ad is loaded (this is approximate)
+                setTimeout(() => {
+                    placeholder.classList.remove('loading');
+                }, 1500);
+            });
+            
+            // Refresh ads on route changes (for SPAs)
+            if(typeof window.onAdRefresh === 'function') {
+                window.onAdRefresh();
+            }
+        });
+    </script>
     {% block extra_js %}
     {% endblock %}
 </body>
