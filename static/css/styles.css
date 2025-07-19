@@ -469,12 +469,14 @@ body {
 }
 
 /* Navigation Bar */
+/* Navigation Bar */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 30px;
   position: relative;
+  padding: 15px 0;
 }
 
 .navbar-logo {
@@ -519,10 +521,11 @@ body {
 
 .navbar-links {
   display: flex;
+  align-items: center;
   gap: 30px;
 }
 
-.navbar-links a {
+.navbar-link a {
   color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   font-size: 1.1rem;
@@ -531,12 +534,12 @@ body {
   position: relative;
 }
 
-.navbar-links a:hover,
-.navbar-links a.active {
+.navbar-link a:hover,
+.navbar-link a.active {
   color: white;
 }
 
-.navbar-links a::after {
+.navbar-link a::after {
   content: "";
   position: absolute;
   bottom: -5px;
@@ -547,8 +550,8 @@ body {
   transition: width 0.3s ease;
 }
 
-.navbar-links a:hover::after,
-.navbar-links a.active::after {
+.navbar-link a:hover::after,
+.navbar-link a.active::after {
   width: 100%;
 }
 
@@ -590,6 +593,7 @@ body {
   flex-direction: column;
   gap: 5px;
   cursor: pointer;
+  z-index: 101;
 }
 
 .navbar-toggle span {
@@ -602,7 +606,7 @@ body {
 }
 
 /* Mobile Navigation */
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
   .navbar-links,
   .navbar-buttons {
     display: none;
@@ -612,12 +616,27 @@ body {
     display: flex;
   }
   
-  .navbar.active .navbar-links,
+  .navbar.active .navbar-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    animation: fadeInDown 0.3s ease-out;
+    gap: 30px;
+  }
+  
   .navbar.active .navbar-buttons {
     display: flex;
     flex-direction: column;
     position: absolute;
-    top: 80px;
+    top: calc(100% + 150px); /* Adjust based on your navbar height */
     left: 0;
     right: 0;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -625,15 +644,6 @@ body {
     border-radius: 0 0 15px 15px;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
     z-index: 100;
-    animation: fadeInDown 0.3s ease-out;
-  }
-  
-  .navbar.active .navbar-links {
-    gap: 15px;
-    margin-bottom: 15px;
-  }
-  
-  .navbar.active .navbar-buttons {
     gap: 10px;
   }
   
