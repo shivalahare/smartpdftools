@@ -35,7 +35,7 @@ urlpatterns = [
     path('', include('landing.urls')),
     path('accounts/', include('accounts.urls')),
 
-    # ✅ Optimized Tool URLs
+    # Optimized Tool URLs
     path('convert-word-to-pdf-free/', WordToPDFView.as_view(), name='word_to_pdf'),
     path('convert-word-to-pdf-free/download/<uuid:file_id>/', WordPDFDownloadView.as_view(), name='word_pdf_download'),
     path('convert-excel-to-pdf-free/', ExcelToPDFView.as_view(), name='excel_to_pdf'),
