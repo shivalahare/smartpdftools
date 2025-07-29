@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path , include
-from django.views.generic.base import RedirectView
+
 from pdf_compressor.views import (
     PDFCompressorView, PDFCompressorDownloadView
 )
@@ -34,20 +34,6 @@ urlpatterns = [
     path('supersecure/', admin.site.urls),
     path('', include('landing.urls')),
     path('accounts/', include('accounts.urls')),
-    
-    # 🔁 Redirects from old URLs
-    path('converter/word-to-pdf/', RedirectView.as_view(url='/convert-word-to-pdf-free/', permanent=True)),
-    path('converter/excel-to-pdf/', RedirectView.as_view(url='/convert-excel-to-pdf-free/', permanent=True)),
-    path('converter/pdf-to-image/', RedirectView.as_view(url='/convert-pdf-to-image-free/', permanent=True)),
-    path('editor/merge/', RedirectView.as_view(url='/merge-pdf-files-free/', permanent=True)),
-    path('editor/split/', RedirectView.as_view(url='/split-pdf-pages-free/', permanent=True)),
-    path('extractor/text-extractor/', RedirectView.as_view(url='/extract-text-from-pdf-free/', permanent=True)),
-    path('extractor/table-extractor/', RedirectView.as_view(url='/extract-tables-from-pdf-free/', permanent=True)),
-    path('compressor/compress-pdf/', RedirectView.as_view(url='/compress-pdf-file-free/', permanent=True)),
-    path('recognition/ocr/', RedirectView.as_view(url='/extract-text-from-scanned-pdf-free/', permanent=True)),
-    path('smart_tools/document-scanner/', RedirectView.as_view(url='/document-scanner-free/', permanent=True)),
-    path('smart_tools/form-filler/', RedirectView.as_view(url='/fill-pdf-forms-free/', permanent=True)),
-    path('smart_tools/data-analyzer/', RedirectView.as_view(url='/analyze-data-in-pdf-free/', permanent=True)),
 
     # ✅ Optimized Tool URLs
     path('convert-word-to-pdf-free/', WordToPDFView.as_view(), name='word_to_pdf'),
